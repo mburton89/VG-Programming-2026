@@ -15,8 +15,10 @@ public class TrainMovement : MonoBehaviour
     public float movementSpeed;
     //public float brakingSpeed;
 
-    private int currentStopId;
+    [HideInInspector] public int currentStopId;
     //Rigidbody trainRB;
+    
+    private bool readyToMove = true;
 
     private void Start()
     {
@@ -25,6 +27,25 @@ public class TrainMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        MoveTrainToNextStop();
+    }
+
+    void IncrementStopId()
+    {
+        currentStopId += 1;
+
+        //Resets the stop id to the start
+        if (currentStopId >= Stops.Count)
+        {
+            currentStopId = 0;
+        }
+    }
+
+    void MoveTrainToNextStop()
+    {
+        if (readyToMove != true)
+            return;
+
         if (startDestination != Stops[currentStopId])
         {
             float choochoo = movementSpeed * Time.deltaTime;
@@ -39,13 +60,13 @@ public class TrainMovement : MonoBehaviour
         }
     }
 
-    void IncrementStopId()
+    public void ReadyToMove(bool move)
     {
-        currentStopId += 1;
+        readyToMove = move;
+    }
 
-        if (currentStopId >= Stops.Count)
-        {
-            currentStopId = 0;
-        }
+    public bool CheckIfReadyToMove()
+    {
+        return readyToMove;
     }
 }
