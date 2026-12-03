@@ -1,16 +1,49 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class TrainManager : MonoBehaviour
 {
     public List<TrainMovement> Trains;
+    public float trainManagerInterval;
 
-    private void Update()
+    private Coroutine activeTrainMovementCoroutine;
+
+    private void Start()
     {
-        CheckTrainSchedule();
+        StartCoroutine(trainManager());
     }
 
-    public void CheckTrainSchedule()
+    private IEnumerator trainManager()
+    {
+        //ResetTrainMovementState();
+
+        while (true)
+        {
+            yield return new WaitForSeconds(trainManagerInterval);
+
+            CheckTrainSchedule();
+            if (activeTrainMovementCoroutine == null)
+                StartCoroutine(TrainMovement());
+        }
+    }
+
+    private IEnumerator TrainMovement()
+    {
+        float timePassed = 0f;
+
+        while (timePassed < trainManagerInterval)
+        {
+            MoveTrains();
+            timePassed += Time.deltaTime;
+            yield return null;
+        }
+
+        activeTrainMovementCoroutine = null;
+        AdvanceActiveTrainStops();
+    }
+
+    private void CheckTrainSchedule()
     {
         foreach (var tr in Trains)
         {
@@ -43,6 +76,36 @@ public class TrainManager : MonoBehaviour
                 Debug.Log("End of " + tr + " looking at " + tr2);
             }
             Debug.Log("End of " + tr + " cycle");
+        }
+    }
+
+    private void MoveTrains()
+    {
+        foreach ( var tr in Trains)
+        {
+            if (tr.CheckIfReadyToMove())
+            {
+                tr.MoveTrainToNextStop();
+            }
+        }
+    }
+
+    private void ResetTrainMovementState()
+    {
+        foreach (var tr in Trains)
+        {
+            tr.ReadyToMove(true);
+        }
+    }
+
+    private void AdvanceActiveTrainStops()
+    {
+        foreach ( var tr in Trains)
+        {
+            if (tr.CheckIfReadyToMove())
+            {
+                tr.IncrementStopId();
+            }
         }
     }
 }

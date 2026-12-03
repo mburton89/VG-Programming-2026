@@ -27,10 +27,10 @@ public class TrainMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        MoveTrainToNextStop();
+        //MoveTrainToNextStop();
     }
 
-    void IncrementStopId()
+    public void IncrementStopId()
     {
         currentStopId += 1;
 
@@ -41,7 +41,7 @@ public class TrainMovement : MonoBehaviour
         }
     }
 
-    void MoveTrainToNextStop()
+    public void MoveTrainToNextStop()
     {
         if (readyToMove != true)
             return;
@@ -50,13 +50,6 @@ public class TrainMovement : MonoBehaviour
         {
             float choochoo = movementSpeed * Time.deltaTime;
             transform.position = Vector3.MoveTowards(transform.position, Stops[currentStopId].position, choochoo);
-
-            if (transform.position == Stops[currentStopId].position)
-            {
-                //Add pause before moving again here
-                IncrementStopId();
-
-            }
         }
     }
 
