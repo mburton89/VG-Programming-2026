@@ -9,14 +9,14 @@ using UnityEngine.LowLevelPhysics;
 public class TrainMovement : MonoBehaviour
 {
     public Transform startDestination;
-    public Transform endDestination;
+    //public Transform endDestination;
     public List<Transform> Stops;
     //public Vector3 direction;
     public float movementSpeed;
-    public float brakingSpeed;
+    //public float brakingSpeed;
 
     private int currentStopId;
-    Rigidbody trainRB;
+    //Rigidbody trainRB;
 
     private void Start()
     {
@@ -33,8 +33,19 @@ public class TrainMovement : MonoBehaviour
             if (transform.position == Stops[currentStopId].position)
             {
                 //Add pause before moving again here
-                currentStopId += 1;
+                IncrementStopId();
+
             }
+        }
+    }
+
+    void IncrementStopId()
+    {
+        currentStopId += 1;
+
+        if (currentStopId >= Stops.Count)
+        {
+            currentStopId = 0;
         }
     }
 }
