@@ -529,7 +529,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0db72b62f91643469a6c95937dcac4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallSpawner
-  ballPrefab: {fileID: 3878473341045842731, guid: 241418f4d3e57eb48b8f5fefe25e9d41, type: 3}
+  ballPrefabs:
+  - {fileID: 3878473341045842731, guid: b48cfeb8e1f4b8641818573ca7e35662, type: 3}
+  - {fileID: 3878473341045842731, guid: 5cdb372b0ea3a4a4e848840f19749fce, type: 3}
+  - {fileID: 3878473341045842731, guid: 7069aebb855170944975b7f8757baf91, type: 3}
+  - {fileID: 3878473341045842731, guid: 241418f4d3e57eb48b8f5fefe25e9d41, type: 3}
 --- !u!1 &385147653
 GameObject:
   m_ObjectHideFlags: 0
