@@ -3,7 +3,7 @@ using System.Runtime.ConstrainedExecution;
 using UnityEditor.Hardware;
 using UnityEngine;
 
-public class PassengerAI : MonoBehaviour
+public class Passenger : MonoBehaviour
 {
 
     public float MovementSpeed;
@@ -70,20 +70,20 @@ public class PassengerAI : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.TryGetComponent(out PassengerAI/*replace with player soon*/ player))
+        if (collision.gameObject.TryGetComponent(out Passenger/*replace with player soon*/ player))
         {
 
         }
-        else if (collision.gameObject.TryGetComponent(out PassengerAI passenger))
+        else if (collision.gameObject.TryGetComponent(out Passenger passenger))
         {
-
+            CollideWithOtherPassenger(passenger);
         }
     }
     void CollideWithPlayer()
     {
     
     }
-    void CollideWithOtherPassenger()
+    void CollideWithOtherPassenger(Passenger passenger)
     {
 
     }
