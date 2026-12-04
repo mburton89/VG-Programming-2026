@@ -107,7 +107,10 @@ public class Flower : MonoBehaviour
         {
             //switch isHeld to true
             isHeld = true;
-
+            
+            //Locking the flower to the player
+            transform.SetParent(FindObjectOfType<Player>().transform);
+            
             //set nice position and rotation
             transform.rotation = Quaternion.identity;
             transform.position = new Vector3(transform.position.x, 0.5f, transform.position.z);
