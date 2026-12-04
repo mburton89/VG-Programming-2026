@@ -57,6 +57,9 @@ public class Player : MonoBehaviour
         {
             leftOrRight= 0;
         }
+
+        //checking for movement keys
+
         MoveAndSlide();
 
     }
@@ -154,10 +157,37 @@ public class Player : MonoBehaviour
         velocity = new Vector3(xVelocity, 0, zVelocity);
         playerRigidBody.position += velocity;
 
+        //yRotation = 45 degrees, desired Rotation = 270 degrees
+
+        //yRotation = 45 degrees, desired Rotation = 180 degrees
+
         float desiredRotation = GetRotation();
-        if (desiredRotation != yRotation)
+        if (desiredRotation != yRotation) // 270 != 45
         {
-            yRotation = Mathf.Lerp(yRotation, desiredRotation, 0.125f);
+            if (yRotation > desiredRotation)  //45 < 270
+            {
+                float difference = yRotation - desiredRotation;
+                if (difference > 180.0f)
+                {
+                    yRotation += difference / 4.0f;
+                }
+                else
+                {
+                    yRotation -= difference / 4.0f;
+                }
+            }
+            else
+            {
+                float difference = desiredRotation - yRotation; // 270 - 45 = 225
+                if (difference > 180.0f) // 225 > 180
+                {
+                    yRotation -= difference / 4.0f; // should decrease
+                }
+                else
+                {
+                    yRotation += difference / 4.0f;
+                }
+            }
         }
         playerRigidBody.rotation = Quaternion.Euler(0f, yRotation, 0f);
     }
