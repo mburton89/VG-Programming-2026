@@ -60,6 +60,8 @@ public class Player : MonoBehaviour
 
         //checking for movement keys
 
+        
+
         MoveAndSlide();
 
     }
@@ -155,21 +157,24 @@ public class Player : MonoBehaviour
         }
 
         velocity = new Vector3(xVelocity, 0, zVelocity);
-        playerRigidBody.position += velocity;
+        //playerRigidBody.position += velocity;
+        playerRigidBody.linearVelocity = velocity;
 
         float desiredRotation = GetRotation();
         float rightCheck = desiredRotation - yRotation;
         float leftCheck = yRotation - desiredRotation + 180;
         //if leftCheck is bigger than rightCheck, turn character counterclockwise, else if rightCheck is bigger than leftCheck, turn clockwise
 
-        if (desiredRotation != yRotation && velocity != new Vector3(0.0f, 0.0f, 0.0f )) // 270 != 45, 180 != 45, 45 != 270
+        if (desiredRotation != yRotation && velocity != new Vector3(0.0f, 0.0f, 0.0f ))
         {
             if (leftCheck < rightCheck)
             {
-                yRotation = Mathf.Lerp(yRotation + 360.0f, desiredRotation, 0.0625f);
+                Debug.Log("current clockwise difference is " + (yRotation - desiredRotation));
+                yRotation = Mathf.Lerp(yRotation, desiredRotation, 0.0625f);
             }
             else if (rightCheck < leftCheck)
             {
+                Debug.Log("current counterclockwise difference is " + (yRotation - desiredRotation));
                 yRotation = Mathf.Lerp(yRotation, desiredRotation, 0.0625f);
 
             }

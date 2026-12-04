@@ -24,4 +24,20 @@ public class MovingPlatform : MonoBehaviour
         transform.position = startPosition +
             moveDirection.normalized * movement;
     }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag.Equals("Player"))
+        {
+            other.gameObject.transform.parent = this.transform;
+        }
+    }
+
+    void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.tag.Equals("Player"))
+        {
+            other.gameObject.transform.parent = null;
+        }
+    }
 }
