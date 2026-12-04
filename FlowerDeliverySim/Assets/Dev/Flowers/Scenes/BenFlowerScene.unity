@@ -977,9 +977,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tulip
       objectReference: {fileID: 0}
+    - target: {fileID: 7091153852057287985, guid: 9e3e1ee87aa470e44b0637b34899c413, type: 3}
+      propertyPath: height
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 7091153852057287985, guid: 9e3e1ee87aa470e44b0637b34899c413, type: 3}
+      propertyPath: bobHeight
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 7091153852057287985, guid: 9e3e1ee87aa470e44b0637b34899c413, type: 3}
+      propertyPath: degradationRate
+      value: 0.1
+      objectReference: {fileID: 0}
     - target: {fileID: 8783748602672428286, guid: 9e3e1ee87aa470e44b0637b34899c413, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.52
+      value: -0.08
       objectReference: {fileID: 0}
     - target: {fileID: 8783748602672428286, guid: 9e3e1ee87aa470e44b0637b34899c413, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1034,13 +1046,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rose
       objectReference: {fileID: 0}
+    - target: {fileID: 6484205262916639211, guid: f4cde109f8339e44abddfe4df7053b88, type: 3}
+      propertyPath: bobHeight
+      value: 0.03
+      objectReference: {fileID: 0}
     - target: {fileID: 6623879957774840990, guid: f4cde109f8339e44abddfe4df7053b88, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.389
       objectReference: {fileID: 0}
     - target: {fileID: 6623879957774840990, guid: f4cde109f8339e44abddfe4df7053b88, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.361
+      value: 0.871
       objectReference: {fileID: 0}
     - target: {fileID: 6623879957774840990, guid: f4cde109f8339e44abddfe4df7053b88, type: 3}
       propertyPath: m_LocalPosition.z

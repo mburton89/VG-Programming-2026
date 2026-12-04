@@ -13,6 +13,12 @@ public class Flower : MonoBehaviour
         Lily
     }
 
+    //Variables used for the flower bobbing up and down animation
+    public float bobSpeed = 2f;
+    public float bobHeight = 0.15f;
+    private Vector3 bobStartPositon;
+    private bool isBobbing;
+
     public FlowerType flowerType;
     public float flowerCurrentHealth = 100;
     float flowerMaxHealth;
@@ -69,6 +75,11 @@ public class Flower : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             TakeDamage(20);
+
+            //This is going to change to be the position in the players hands later
+            //Bobbing needs to be used when the player holds the flowers as well
+            bobStartPositon = transform.position;
+            isBobbing = true;
         }
         else if (collision.gameObject.CompareTag("Flower"))
         {
@@ -84,7 +95,7 @@ public class Flower : MonoBehaviour
     {
         if (isHeld)
         {
-            //switch isHeld to false
+            //switch isHeld to false to drop the flower
             isHeld = false;
 
             //turn on gravity in rigidBody
@@ -113,7 +124,7 @@ public class Flower : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space))
         {
             degradationRate += .01f;
-            Debug.Log("Degradation Rate: " + degradationRate);
+            Debug.Log("Degradation Rate: " + degradationRate); 
         }
 
         if (Input.GetKeyDown(KeyCode.E))
@@ -132,6 +143,7 @@ public class Flower : MonoBehaviour
 
         healthBarFill.fillAmount = flowerCurrentHealth / flowerMaxHealth;
 
+        //if the flower is held it bobs up and down 
         if (isHeld)
         {
             Bob();
@@ -139,7 +151,9 @@ public class Flower : MonoBehaviour
     }
 
     void Bob()
-    { 
+    {
         //TODO make transform smooth move up and and down on Y axis over time
+        float newY = bobStartPositon.y + Mathf.Sin(Time.time * bobSpeed) * bobHeight;
+        transform.position = new Vector3(bobStartPositon.x, newY, bobStartPositon.z);
     }
 }
