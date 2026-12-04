@@ -1,229 +1,217 @@
-using System;
-using Unity.Mathematics;
-using Unity.VisualScripting;
+
 using UnityEngine;
 
+[RequireComponent(typeof(CharacterController))]
 public class Player : MonoBehaviour
 {
-    public float mSpeed;
-    public float mAcceleration;
-    
-    float leftOrRight;
-    float upOrDown;
+    public float mSpeed = 5f;
+    public float mAcceleration = 15f;
+    public float mRotationSpeed = 360f;
 
-    float xVelocity;
-    float zVelocity;
-
-    float xDirection;
-    float zDirection;
-
-    float yRotation;
-
-    public Vector3 velocity;
+    public float gravity = -20f;
+    public float jumpHeight = 2f;
 
     public KeyCode leftKey;
     public KeyCode rightKey;
     public KeyCode upKey;
     public KeyCode downKey;
+    public KeyCode jumpKey = KeyCode.Space;
 
-    public Rigidbody playerRigidBody;
+    float leftOrRight;
+    float upOrDown;
 
-    //public Customer activeCustomer;
+    float xVelocity;
+    float zVelocity;
+    float yVelocity;
 
-    public void Update()
+    float yRotation;
+
+    public Vector3 velocity;
+
+    private CharacterController controller;
+
+    private MovingPlatform currentPlatform;
+    void Start()
     {
+        controller = GetComponent<CharacterController>();
+
+        yRotation = transform.eulerAngles.y;
+    }
+
+    void Update()
+    {
+        // Get input
+
         if (Input.GetKey(upKey))
-        {
             upOrDown = 1;
-        }
         else if (Input.GetKey(downKey))
-        {
             upOrDown = -1;
-        }
         else
-        {
-            upOrDown= 0;
-        }
+            upOrDown = 0;
 
         if (Input.GetKey(leftKey))
-        {
             leftOrRight = -1;
-        }
         else if (Input.GetKey(rightKey))
-        {
             leftOrRight = 1;
+        else
+            leftOrRight = 0;
+
+        // Gravity and jumping
+
+        if (controller.isGrounded)
+        {
+            if (yVelocity < 0)
+                yVelocity = -2f;
+
+            if (Input.GetKeyDown(jumpKey))
+            {
+                yVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+                currentPlatform = null;
+            }
         }
         else
         {
-            leftOrRight= 0;
+            yVelocity += gravity * Time.deltaTime;
         }
 
-        //checking for movement keys
-
-        MoveAndSlide();
-
+        MoveAndSlide(Time.deltaTime);
     }
 
-    public void MoveAndSlide()
+    void MoveAndSlide(float deltaTime)
     {
-        // get the direction the player is currently moving in
-        if (xVelocity > 0)
-        {
-            xDirection = 1;
-        }
-        else if (xVelocity < 0)
-        {
-            xDirection = -1;
-        }
-        else
-        { 
-            xDirection = 0; 
-        }
+        // Get current movement directions
 
-        if (zVelocity > 0)
-        {
-            zDirection = 1;
-        }
-        else if (zVelocity < 0)
-        {
-            zDirection = -1;
-        }
-        else
-        { 
-            zDirection = 0; 
-        }
+        float xDirection = Mathf.Sign(xVelocity);
+        float zDirection = Mathf.Sign(zVelocity);
 
-        // compair that to the directions the player is trying to move it
-        if ( leftOrRight == xDirection || xDirection == 0 )
-        {
-            // if the player is moving in the desired direction add acceleration and cap speed
-            xVelocity += leftOrRight * mAcceleration;
-            if (xVelocity > mSpeed)
-            {
-                xVelocity = mSpeed;
-            }
-            else if (xVelocity < -mSpeed)
-            {
-                xVelocity = -mSpeed;
-            }
-        }
-        // if the player is moving in the wrong direction decrease speed
-        else
-        {
-            if (xVelocity > 0)
-            {
-                xVelocity -= mAcceleration;
-            }
-            else if (xVelocity < 0)
-            {
-                xVelocity += mAcceleration;
-            }
-            //  if we're going slow set speed to zero
-            if (math.abs(xVelocity) < mSpeed / 2)
-            {
-                xVelocity = 0;
-            }
-        }
+        if (xVelocity == 0)
+            xDirection = 0;
 
-        if ( upOrDown == zDirection || zDirection == 0 )
+        if (zVelocity == 0)
+            zDirection = 0;
+
+        // Horizontal movement
+
+        if (leftOrRight == xDirection || xDirection == 0)
         {
-            zVelocity += upOrDown * mAcceleration;
-            if (zVelocity > mSpeed)
-            {
-                zVelocity = mSpeed;
-            }
-            else if (zVelocity < -mSpeed)
-            {
-                zVelocity = -mSpeed;
-            }
+            xVelocity += leftOrRight * mAcceleration * deltaTime;
+            xVelocity = Mathf.Clamp(xVelocity, -mSpeed, mSpeed);
         }
         else
         {
-            if (zVelocity > 0)
-            {
-                zVelocity -= mAcceleration;
-            }
-            else if (zVelocity < 0)
-            {
-                zVelocity += mAcceleration;
-            }
-            //  if we're going slow set speed to zero
-            if (math.abs(zVelocity) < mSpeed / 2)
-            {
-                zVelocity = 0;
-            }
+            xVelocity = Mathf.MoveTowards(
+                xVelocity, 0, mAcceleration * deltaTime
+            );
         }
 
-        velocity = new Vector3(xVelocity, 0, zVelocity);
-        playerRigidBody.position += velocity;
+        // Z movement
 
-        //yRotation = 45 degrees, desired Rotation = 270 degrees
-
-        //yRotation = 45 degrees, desired Rotation = 180 degrees
-
-        //yRotation = 270 degrees, desired Rotation = 45 degrees
-    /*
-        float desiredRotation = GetRotation();
-        if (desiredRotation != yRotation) // 270 != 45, 180 != 45, 45 != 270
+        if (upOrDown == zDirection || zDirection == 0)
         {
-            if (yRotation > desiredRotation)  //45 < 270, 45 < 180, 270 > 45
-            {
-                float difference = yRotation - desiredRotation; // 270 - 45 = 225
-                if (difference > 180.0f) // 225 > 180
-                {
-                    yRotation += difference / 4.0f; // should increase
-                }
-                else
-                {
-                    yRotation -= difference / 4.0f;
-                }
-            }
-            else
-            {
-                float difference = desiredRotation - yRotation; // 270 - 45 = 225, 180 - 45 = 135
-                if (difference > 180.0f) // 225 > 180, 135 < 180
-                {
-                    yRotation -= difference / 4.0f; // should decrease
-                }
-                else
-                {
-                    yRotation += difference / 4.0f; // should increase
-                }
-            }
+            zVelocity += upOrDown * mAcceleration * deltaTime;
+            zVelocity = Mathf.Clamp(zVelocity, -mSpeed, mSpeed);
         }
-        playerRigidBody.rotation = Quaternion.Euler(0f, yRotation, 0f);
-    }
-    */
-        float desiredRotation = GetRotation();
-        float rightCheck = desiredRotation - yRotation;
-        float leftCheck = yRotation - desiredRotation + 180;
-        //if leftCheck is bigger than rightCheck, turn character counterclockwise, else if rightCheck is bigger than leftCheck, turn clockwise
-
-        if (desiredRotation != yRotation && velocity != new Vector3(0.0f, 0.0f, 0.0f )) // 270 != 45, 180 != 45, 45 != 270
+        else
         {
-            if (leftCheck < rightCheck)
-            {
-                yRotation = Mathf.Lerp(yRotation + 360.0f, desiredRotation, 0.0625f);
-            }
-            else if (rightCheck < leftCheck)
-            {
-                yRotation = Mathf.Lerp(yRotation, desiredRotation, 0.0625f);
-
-            }
+            zVelocity = Mathf.MoveTowards(
+                zVelocity, 0, mAcceleration * deltaTime
+            );
         }
-        playerRigidBody.rotation = Quaternion.Euler(0f, (yRotation % 360.0f), 0f);
+
+        // Apply movement
+
+        velocity = new Vector3(xVelocity, yVelocity, zVelocity);
+
+        // Calculate normal player movement
+        Vector3 movement = velocity * deltaTime;
+
+        // Add platform movement if standing on one
+        if (currentPlatform != null &&
+            controller.isGrounded &&
+            yVelocity <= 0)
+        {
+            movement += currentPlatform.FrameDelta;
+        }
+
+        // Move the player
+        controller.Move(movement);
+
+        //Check if we on a platform
+        CheckMovingPlatform();
+
+        // Rotate toward movement direction
+
+        if (xVelocity != 0 || zVelocity != 0)
+        {
+            float desiredRotation = GetRotation();
+
+            yRotation = Mathf.MoveTowardsAngle(
+                yRotation,
+                desiredRotation,
+                mRotationSpeed * deltaTime
+            );
+
+            transform.rotation = Quaternion.Euler(0, yRotation, 0);
+        }
     }
 
-    public float GetRotation ()
+    public float GetRotation()
     {
-        float Rotation;
-        float radians = MathF.Atan2(zDirection, xDirection);
-        Rotation = radians * (180f / MathF.PI);
-        return Rotation;
+        float radians = Mathf.Atan2(xVelocity, zVelocity);
+        return radians * Mathf.Rad2Deg;
     }
 
     public void MakeDelivery()
     {
 
+    }
+
+    void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        MovingPlatform platform =
+            hit.collider.GetComponentInParent<MovingPlatform>();
+
+        // Only attach to platforms when hitting their top surface
+        if (platform != null && hit.normal.y > 0.5f)
+        {
+            currentPlatform = platform;
+        }
+    }
+
+    void CheckMovingPlatform()
+    {
+        if (currentPlatform == null)
+            return;
+
+        // If the player is no longer grounded, detach
+        if (!controller.isGrounded)
+        {
+            currentPlatform = null;
+            return;
+        }
+
+        // Check whether the player is still above the platform
+        Vector3 rayOrigin = transform.position + Vector3.up * 0.1f;
+
+        float rayDistance = controller.height / 2f + 0.3f;
+
+        if (Physics.Raycast(
+            rayOrigin,
+            Vector3.down,
+            out RaycastHit hit,
+            rayDistance))
+        {
+            MovingPlatform platform =
+                hit.collider.GetComponentInParent<MovingPlatform>();
+
+            if (platform != currentPlatform)
+            {
+                currentPlatform = null;
+            }
+        }
+        else
+        {
+            currentPlatform = null;
+        }
     }
 }
