@@ -349,7 +349,7 @@ GameObject:
   - component: {fileID: 555601268}
   - component: {fileID: 555601272}
   m_Layer: 5
-  m_Name: Canvas - Main Menu
+  m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -448,12 +448,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 555601267}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67e1a95a738505f4580a3b2a60cd2681, type: 3}
+  m_Script: {fileID: 11500000, guid: dd41b9674d15f794c8f298a122b35bce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  zeroPlayersButton: {fileID: 1982227756}
+  zeroPlayerButton: {fileID: 1982227756}
   onePlayerButton: {fileID: 2071186552}
-  twoPlayersButton: {fileID: 2077729469}
+  twoPlayerButton: {fileID: 2077729469}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
