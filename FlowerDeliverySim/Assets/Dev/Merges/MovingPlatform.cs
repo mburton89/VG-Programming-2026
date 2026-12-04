@@ -6,24 +6,21 @@ public class MovingPlatform : MonoBehaviour
 {
     public float moveDistance = 5f;
     public float moveSpeed = 2f;
-
     public Vector3 moveDirection = Vector3.right;
 
     private Vector3 startPosition;
-    private Vector3 previousTargetPosition;
+    private Vector3 previousPosition;
 
     private Rigidbody platformRigidbody;
-    private Collider platformCollider;
 
-    public Vector3 PlatformDelta { get; private set; }
+    private Player currentPlayer;
 
     void Start()
     {
         startPosition = transform.position;
-        previousTargetPosition = startPosition;
+        previousPosition = startPosition;
 
         platformRigidbody = GetComponent<Rigidbody>();
-        platformCollider = GetComponent<Collider>();
 
         if (platformRigidbody != null)
         {
@@ -43,9 +40,14 @@ public class MovingPlatform : MonoBehaviour
         Vector3 targetPosition = startPosition +
             moveDirection.normalized * movement;
 
-        PlatformDelta = targetPosition - previousTargetPosition;
+        Vector3 platformDelta = targetPosition - previousPosition;
 
-        previousTargetPosition = targetPosition;
+        if (currentPlayer != null)
+        {
+            currentPlayer.playerRigidBody.MovePosition(
+                currentPlayer.playerRigidBody.position + platformDelta
+            );
+        }
 
         if (platformRigidbody != null)
         {
@@ -55,6 +57,8 @@ public class MovingPlatform : MonoBehaviour
         {
             transform.position = targetPosition;
         }
+
+        previousPosition = targetPosition;
     }
 
     void OnCollisionStay(Collision collision)
@@ -64,14 +68,13 @@ public class MovingPlatform : MonoBehaviour
         if (player == null)
             return;
 
-        // Only carry the player when standing on top
-
-        Collider playerCollider = collision.collider;
-
-        if (playerCollider.bounds.min.y >=
-            platformCollider.bounds.max.y - 0.15f)
+        foreach (ContactPoint contact in collision.contacts)
         {
-            player.SetMovingPlatform(this);
+            if (contact.normal.y > 0.5f)
+            {
+                currentPlayer = player;
+                return;
+            }
         }
     }
 
@@ -79,9 +82,9 @@ public class MovingPlatform : MonoBehaviour
     {
         Player player = collision.gameObject.GetComponentInParent<Player>();
 
-        if (player == null)
-            return;
-
-        player.RemoveMovingPlatform(this);
+        if (player == currentPlayer)
+        {
+            currentPlayer = null;
+        }
     }
 }

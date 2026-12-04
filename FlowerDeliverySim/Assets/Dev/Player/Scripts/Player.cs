@@ -28,9 +28,6 @@ public class Player : MonoBehaviour
 
     public Rigidbody playerRigidBody;
 
-    // Moving platform reference
-    private MovingPlatform currentPlatform;
-
     public void Start()
     {
         yRotation = playerRigidBody.rotation.eulerAngles.y;
@@ -38,6 +35,8 @@ public class Player : MonoBehaviour
 
     public void Update()
     {
+        // Check movement keys
+
         if (Input.GetKey(upKey))
             upOrDown = 1;
         else if (Input.GetKey(downKey))
@@ -116,26 +115,15 @@ public class Player : MonoBehaviour
                 zVelocity = 0;
         }
 
-        // Calculate player movement
+        // Apply player movement
 
         velocity = new Vector3(xVelocity, 0, zVelocity);
 
-        // Add moving platform movement
-
-        Vector3 platformMovement = Vector3.zero;
-
-        if (currentPlatform != null)
-        {
-            platformMovement = currentPlatform.PlatformDelta;
-        }
-
         playerRigidBody.MovePosition(
-            playerRigidBody.position +
-            velocity * deltaTime +
-            platformMovement
+            playerRigidBody.position + velocity * deltaTime
         );
 
-        // Rotate toward the player's own movement direction
+        // Rotate toward direction of movement
 
         if (xVelocity != 0 || zVelocity != 0)
         {
@@ -150,21 +138,6 @@ public class Player : MonoBehaviour
             playerRigidBody.MoveRotation(
                 Quaternion.Euler(0f, yRotation, 0f)
             );
-        }
-    }
-
-    // Called by the moving platform
-
-    public void SetMovingPlatform(MovingPlatform platform)
-    {
-        currentPlatform = platform;
-    }
-
-    public void RemoveMovingPlatform(MovingPlatform platform)
-    {
-        if (currentPlatform == platform)
-        {
-            currentPlatform = null;
         }
     }
 
