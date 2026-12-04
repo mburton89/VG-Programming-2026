@@ -8,6 +8,8 @@ public class BallSpawner : MonoBehaviour
 
     public List<GameObject> ballPrefabs;
 
+    int activeBallIndex = 0;
+
     private void Awake()
     {
         Instance = this;
@@ -44,8 +46,15 @@ public class BallSpawner : MonoBehaviour
         yield return new WaitForSeconds(2);
         Debug.Log("Ball Spawned");
 
-        GameObject newBall = Instantiate(ballPrefabs[0]);
+        GameObject newBall = Instantiate(ballPrefabs[activeBallIndex]);
         RandomizeBallDirection(newBall);
+
+        activeBallIndex++;
+
+        if (activeBallIndex > ballPrefabs.Count - 1)
+        { 
+            activeBallIndex = 0;
+        }
 
         //normalized math examples
         //(0.1, 0.5) == (0.2, 1.0)
