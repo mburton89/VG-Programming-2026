@@ -1,11 +1,12 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BallSpawner : MonoBehaviour
 {
     public static BallSpawner Instance;
 
-    public GameObject ballPrefab;
+    public List<GameObject> ballPrefabs;
 
     private void Awake()
     {
@@ -21,10 +22,15 @@ public class BallSpawner : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //if (Input.GetKeyDown(KeyCode.Space))
-        //{
-        //    SpawnBall();
-        //}
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            SpawnEveryTypeofBall();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            SpawnNumberofBalls(7);
+        }
     }
 
     public void SpawnBall()
@@ -38,8 +44,30 @@ public class BallSpawner : MonoBehaviour
         yield return new WaitForSeconds(2);
         Debug.Log("Ball Spawned");
 
-        GameObject newBall = Instantiate(ballPrefab);
+        GameObject newBall = Instantiate(ballPrefabs[0]);
+        RandomizeBallDirection(newBall);
+    }
 
+    void SpawnEveryTypeofBall()
+    {
+        foreach (GameObject ball in ballPrefabs)
+        {
+            GameObject newBall = Instantiate(ball);
+            RandomizeBallDirection(newBall);
+        }
+    }
+
+    void SpawnNumberofBalls(int numberOfBallstoSpawn)
+    {
+        for (int i = 0; i < numberOfBallstoSpawn; i++)
+        {
+            GameObject newBall = Instantiate(ballPrefabs[0]);
+            RandomizeBallDirection(newBall);
+        }
+    }
+
+    void RandomizeBallDirection(GameObject newBall)
+    {
         int randX = Random.Range(0, 2) * 2 - 1;
         float randY = Random.Range(-0.5f, 0.5f);
 
