@@ -152,5 +152,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7469d8f1060f0145aa1759a8d81a023, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Customer
-  movementSpeed: 0.1
-  maxDistance: 3
+  movementSpeed: 3
+  maxDistanceX: 10
+  maxDistanceZ: 10
+  minDistanceX: 1
+  minDistanceZ: 1
+  currentTarget: {x: 0, y: 0, z: 0}
+  waiting: 0

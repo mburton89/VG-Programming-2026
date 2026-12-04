@@ -1,13 +1,21 @@
+using NUnit.Framework;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+
+//find spawnpoints, use +- to keep spawn dynamic
 
 public class CustomerSpawner : MonoBehaviour
 {
     public static CustomerSpawner Instance;
     public GameObject customerPrefab;
 
+    public List<GameObject> customerSpawnPoints; 
+
     //public int minCustomers;
     //public int maxCustomers;
+
+    // use a for loop to spawn in customers for that level/day
 
     private void Awake()
     {
@@ -41,7 +49,7 @@ public class CustomerSpawner : MonoBehaviour
        
     }
     
-
+    
     private void OnDestroy()
     {
         SpawnCustomer();

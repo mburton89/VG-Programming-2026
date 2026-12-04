@@ -241,6 +241,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomerSpawner
   customerPrefab: {fileID: 4463732880200570840, guid: 36e9ae477624d7d4885e4916a3b13e14, type: 3}
+  customerSpawnPoints: []
 --- !u!4 &2046565065
 Transform:
   m_ObjectHideFlags: 0
