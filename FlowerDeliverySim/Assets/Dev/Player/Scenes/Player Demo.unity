@@ -638,7 +638,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   mSpeed: 0.01
-  mAcceleration: 0.0001
+  mAcceleration: 0.001
   velocity: {x: 0, y: 0, z: 0}
   leftKey: 276
   rightKey: 275

@@ -157,43 +157,6 @@ public class Player : MonoBehaviour
         velocity = new Vector3(xVelocity, 0, zVelocity);
         playerRigidBody.position += velocity;
 
-        //yRotation = 45 degrees, desired Rotation = 270 degrees
-
-        //yRotation = 45 degrees, desired Rotation = 180 degrees
-
-        //yRotation = 270 degrees, desired Rotation = 45 degrees
-    /*
-        float desiredRotation = GetRotation();
-        if (desiredRotation != yRotation) // 270 != 45, 180 != 45, 45 != 270
-        {
-            if (yRotation > desiredRotation)  //45 < 270, 45 < 180, 270 > 45
-            {
-                float difference = yRotation - desiredRotation; // 270 - 45 = 225
-                if (difference > 180.0f) // 225 > 180
-                {
-                    yRotation += difference / 4.0f; // should increase
-                }
-                else
-                {
-                    yRotation -= difference / 4.0f;
-                }
-            }
-            else
-            {
-                float difference = desiredRotation - yRotation; // 270 - 45 = 225, 180 - 45 = 135
-                if (difference > 180.0f) // 225 > 180, 135 < 180
-                {
-                    yRotation -= difference / 4.0f; // should decrease
-                }
-                else
-                {
-                    yRotation += difference / 4.0f; // should increase
-                }
-            }
-        }
-        playerRigidBody.rotation = Quaternion.Euler(0f, yRotation, 0f);
-    }
-    */
         float desiredRotation = GetRotation();
         float rightCheck = desiredRotation - yRotation;
         float leftCheck = yRotation - desiredRotation + 180;
