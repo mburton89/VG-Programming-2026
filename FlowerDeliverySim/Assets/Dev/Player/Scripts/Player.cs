@@ -17,7 +17,7 @@ public class Player : MonoBehaviour
     float xDirection;
     float zDirection;
 
-    float yRotation;
+    Quaternion yRotation;
 
     public Vector3 velocity;
 
@@ -160,34 +160,35 @@ public class Player : MonoBehaviour
         //playerRigidBody.position += velocity;
         playerRigidBody.linearVelocity = velocity;
 
-        float desiredRotation = GetRotation();
-        float rightCheck = desiredRotation - yRotation;
-        float leftCheck = yRotation - desiredRotation + 180;
+        Quaternion desiredRotation = Quaternion.Euler(0f, GetRotation(), 0f);
+        yRotation = playerRigidBody.rotation;
+
+        //float rightCheck = desiredRotation - yRotation;
+        //float leftCheck = yRotation - desiredRotation + 180;
         //if leftCheck is bigger than rightCheck, turn character counterclockwise, else if rightCheck is bigger than leftCheck, turn clockwise
 
-        if (desiredRotation != yRotation && velocity != new Vector3(0.0f, 0.0f, 0.0f ))
-        {
-            if (leftCheck < rightCheck)
-            {
-                Debug.Log("current clockwise difference is " + (yRotation - desiredRotation));
-                yRotation = Mathf.Lerp(yRotation, desiredRotation, 0.0625f);
-            }
-            else if (rightCheck < leftCheck)
-            {
-                Debug.Log("current counterclockwise difference is " + (yRotation - desiredRotation));
-                yRotation = Mathf.Lerp(yRotation, desiredRotation, 0.0625f);
+        //if (desiredRotation != yRotation && velocity != new Vector3(0.0f, 0.0f, 0.0f ))
+        //{
+        //    if (leftCheck < rightCheck)
+        //    {
+        //        Debug.Log("current clockwise difference is " + (yRotation - desiredRotation));
+        //        yRotation = Mathf.Lerp(yRotation, desiredRotation, 0.0625f);
+        //    }
+        //    else if (rightCheck < leftCheck)
+        //    {
+        //        Debug.Log("current counterclockwise difference is " + (yRotation - desiredRotation));
+        //        yRotation = Mathf.Lerp(yRotation, desiredRotation, 0.0625f);
 
-            }
-        }
-        playerRigidBody.rotation = Quaternion.Euler(0f, (yRotation % 360.0f), 0f);
+        //    }
+        //}
+
+        playerRigidBody.rotation = Quaternion.Slerp(yRotation, desiredRotation, 0.125f); // there's still problems
     }
 
     public float GetRotation ()
     {
-        float Rotation;
         float radians = MathF.Atan2(zDirection, xDirection);
-        Rotation = radians * (180f / MathF.PI);
-        return Rotation;
+        return radians;
     }
 
     public void MakeDelivery()
