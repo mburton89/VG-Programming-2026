@@ -161,15 +161,17 @@ public class Player : MonoBehaviour
 
         //yRotation = 45 degrees, desired Rotation = 180 degrees
 
+        //yRotation = 270 degrees, desired Rotation = 45 degrees
+    /*
         float desiredRotation = GetRotation();
-        if (desiredRotation != yRotation) // 270 != 45
+        if (desiredRotation != yRotation) // 270 != 45, 180 != 45, 45 != 270
         {
-            if (yRotation > desiredRotation)  //45 < 270
+            if (yRotation > desiredRotation)  //45 < 270, 45 < 180, 270 > 45
             {
-                float difference = yRotation - desiredRotation;
-                if (difference > 180.0f)
+                float difference = yRotation - desiredRotation; // 270 - 45 = 225
+                if (difference > 180.0f) // 225 > 180
                 {
-                    yRotation += difference / 4.0f;
+                    yRotation += difference / 4.0f; // should increase
                 }
                 else
                 {
@@ -178,18 +180,38 @@ public class Player : MonoBehaviour
             }
             else
             {
-                float difference = desiredRotation - yRotation; // 270 - 45 = 225
-                if (difference > 180.0f) // 225 > 180
+                float difference = desiredRotation - yRotation; // 270 - 45 = 225, 180 - 45 = 135
+                if (difference > 180.0f) // 225 > 180, 135 < 180
                 {
                     yRotation -= difference / 4.0f; // should decrease
                 }
                 else
                 {
-                    yRotation += difference / 4.0f;
+                    yRotation += difference / 4.0f; // should increase
                 }
             }
         }
         playerRigidBody.rotation = Quaternion.Euler(0f, yRotation, 0f);
+    }
+    */
+        float desiredRotation = GetRotation();
+        float rightCheck = desiredRotation - yRotation;
+        float leftCheck = yRotation - desiredRotation + 180;
+        //if leftCheck is bigger than rightCheck, turn character counterclockwise, else if rightCheck is bigger than leftCheck, turn clockwise
+
+        if (desiredRotation != yRotation && velocity != new Vector3(0.0f, 0.0f, 0.0f )) // 270 != 45, 180 != 45, 45 != 270
+        {
+            if (leftCheck < rightCheck)
+            {
+                yRotation = Mathf.Lerp(yRotation + 360.0f, desiredRotation, 0.0625f);
+            }
+            else if (rightCheck < leftCheck)
+            {
+                yRotation = Mathf.Lerp(yRotation, desiredRotation, 0.0625f);
+
+            }
+        }
+        playerRigidBody.rotation = Quaternion.Euler(0f, (yRotation % 360.0f), 0f);
     }
 
     public float GetRotation ()
