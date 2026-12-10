@@ -1,44 +1,45 @@
 using UnityEngine;
-using UnityEngine.UI; //This allows us to get methods and variables for Button objects and other UI elements
-using UnityEngine.SceneManagement; //This us allow us to navigate from scene to scene (ie: from the Main menu to the Gameplay Scene)
+using UnityEngine.UI; // allows us to get methods and variables for button objects and other UI elements
+using UnityEngine.SceneManagement; // allloows us to navigate from scene to scene (ie main menu to game)
 
 public class MainMenu : MonoBehaviour
 {
-    public Button zeroPlayersButton;
+
+    public Button zeroPlayerButton;
     public Button onePlayerButton;
-    public Button twoPlayersButton;
+    public Button twoPlayerButton;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //Make sure...
-        //zero.............................................Zero
-        zeroPlayersButton.onClick.AddListener(StartGameWithZeroPlayers);
-
-        //one............................................One
+        zeroPlayerButton.onClick.AddListener(StartGameWithZeroPlayers);
         onePlayerButton.onClick.AddListener(StartGameWithOnePlayer);
+        twoPlayerButton.onClick.AddListener(StartGameWithTwoPlayers);
+    }
 
-        //two.............................................Two
-        twoPlayersButton.onClick.AddListener(StartGameWithTwoPlayers);
+    // Update is called once per frame
+    void Update()
+    {
+        
     }
 
     void StartGameWithZeroPlayers()
     {
-        PlayerPrefs.SetInt("GameMode", 0); //Calling this will save a value of 0 to the 'Key' "GameMode" on your local device
-        //this is an easy way to save simple data on iOS, Android, PC, Console, etc
+        PlayerPrefs.SetInt("GameMode", 0); // calling this will save a value of 0 to the key gamemode on local device. easy way to save simple data on diff consoles
 
+        SceneManager.LoadScene(1);
+
+    }
+    void StartGameWithOnePlayer()
+    {
+        PlayerPrefs.SetInt("GameMode", 1); // setting game mode to 1 (for player vs bot)
+        SceneManager.LoadScene(1); // we are still loading gameplay scene
+    }
+    void StartGameWithTwoPlayers()
+    {
+        PlayerPrefs.SetInt("GameMode", 2); // setting game mode to 2 (for two human players)
         SceneManager.LoadScene(1);
     }
 
-    void StartGameWithOnePlayer()
-    {
-        PlayerPrefs.SetInt("GameMode", 1); //Setting game mode to 1 (for one player vs bot)
-        SceneManager.LoadScene(1); // we are still going to load the gameplay scene
-    }
-
-    void StartGameWithTwoPlayers()
-    {
-        PlayerPrefs.SetInt("GameMode", 2); //Setting game mode to 2 (for two humans vs each other)
-        SceneManager.LoadScene(1); // we are still going to load the gameplay scene
-    }
 }

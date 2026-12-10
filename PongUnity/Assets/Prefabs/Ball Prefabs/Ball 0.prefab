@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5912778738356898191}
   - component: {fileID: 43118619466994562}
   m_Layer: 0
-  m_Name: Ball 0
+  m_Name: Ball
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.7028302, b: 0.8895731, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -182,7 +182,7 @@ MonoBehaviour:
   maxXPosition: 10
   movementSpeed: 0.01
   direction: {x: 1, y: 0, z: 0}
-  speedToIncrease: 0.003
+  speedToIncrease: 0.001
   applySpeedIncrease: 1
   previousXPosition: 0
   currentXPosition: 0

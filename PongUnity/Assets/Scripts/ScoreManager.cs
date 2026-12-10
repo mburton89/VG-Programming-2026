@@ -1,23 +1,28 @@
 using UnityEngine;
 using TMPro;
+using System.Diagnostics.Contracts;
 
 public class ScoreManager : MonoBehaviour
 {
     public static ScoreManager Instance;
-
     int p1Score;
     int p2Score;
     public int maxScore;
     public TextMeshProUGUI p1ScoreText;
     public TextMeshProUGUI p2ScoreText;
     public TextMeshProUGUI endGameText;
-
     public string p1WinMessage;
     public string p2WinMessage;
 
     private void Awake()
     {
         Instance = this;
+    }
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
     }
 
     // Update is called once per frame
@@ -43,7 +48,7 @@ public class ScoreManager : MonoBehaviour
 
     public void CheckScore()
     {
-        if (p1Score >= maxScore)
+        if(p1Score >= maxScore)
         {
             HandleWin(true);
         }
@@ -65,7 +70,7 @@ public class ScoreManager : MonoBehaviour
 
     public void HandleWin(bool player1Won)
     {
-        if (player1Won)
+        if(player1Won)
         {
             endGameText.SetText(p1WinMessage);
         }
@@ -74,4 +79,5 @@ public class ScoreManager : MonoBehaviour
             endGameText.SetText(p2WinMessage);
         }
     }
+
 }
