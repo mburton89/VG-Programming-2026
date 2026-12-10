@@ -28,6 +28,7 @@ public class TrainMovement : MonoBehaviour
     private void FixedUpdate()
     {
         float choochoo = movementSpeed * Time.deltaTime;
+
         transform.position = Vector3.MoveTowards(transform.position, Stops[currentStopId].position, choochoo);
 
         if (transform.position == Stops[currentStopId].position)
