@@ -167,7 +167,10 @@ public class Player : MonoBehaviour
         //float leftCheck = yRotation - desiredRotation + 180;
         //if leftCheck is bigger than rightCheck, turn character counterclockwise, else if rightCheck is bigger than leftCheck, turn clockwise
 
-        //if (desiredRotation != yRotation && velocity != new Vector3(0.0f, 0.0f, 0.0f ))
+        if (desiredRotation != yRotation && velocity != new Vector3(0.0f, 0.0f, 0.0f ))
+        {
+            playerRigidBody.rotation = Quaternion.Slerp(yRotation, desiredRotation, 0.125f); // there's still problems
+        }
         //{
         //    if (leftCheck < rightCheck)
         //    {
@@ -181,14 +184,13 @@ public class Player : MonoBehaviour
 
         //    }
         //}
-
-        playerRigidBody.rotation = Quaternion.Slerp(yRotation, desiredRotation, 0.125f); // there's still problems
     }
 
     public float GetRotation ()
     {
-        float radians = MathF.Atan2(zDirection, xDirection);
-        return radians;
+        float radians = MathF.Atan2(-zDirection, xDirection);
+        float degrees = radians * Mathf.Rad2Deg;
+        return degrees;
     }
 
     public void MakeDelivery()
