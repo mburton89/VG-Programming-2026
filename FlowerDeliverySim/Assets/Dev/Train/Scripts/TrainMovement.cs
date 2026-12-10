@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
@@ -8,58 +9,69 @@ using UnityEngine.LowLevelPhysics;
 
 public class TrainMovement : MonoBehaviour
 {
-    public Transform startDestination;
-    //public Transform endDestination;
+    //public Transform startDestination;
     public List<Transform> Stops;
-    //public Vector3 direction;
     public float movementSpeed;
     //public float brakingSpeed;
+    public bool isRedTrain;
+    public float pauseDuration = 5f;
 
-    [HideInInspector] public int currentStopId;
-    //Rigidbody trainRB;
-    
-    private bool readyToMove = true;
+    private int currentStopId;
+    private bool forward = true;
+    private Coroutine trainIsPaused; // Coroutine variable that gets the pause timer assigned to it
 
     private void Start()
     {
-        startDestination = transform;
+
     }
 
     private void FixedUpdate()
     {
-        //MoveTrainToNextStop();
-    }
+        float choochoo = movementSpeed * Time.deltaTime;
 
-    public void IncrementStopId()
-    {
-        currentStopId += 1;
+        transform.position = Vector3.MoveTowards(transform.position, Stops[currentStopId].position, choochoo);
 
-        //Resets the stop id to the start
-        if (currentStopId >= Stops.Count)
+        if (transform.position == Stops[currentStopId].position)
         {
-            currentStopId = 0;
+            //Wait here
+            if (trainIsPaused == null) // check if a pause timer currently exists
+                trainIsPaused = StartCoroutine(trainPause()); // assign the new timer to the coroutine (timer) variable
+            //IncrementStopId();
+        }
+    }
+    
+    void IncrementStopId()
+    {
+        if (forward)
+        {
+            currentStopId++;
+        }
+        else
+        {
+            currentStopId--;
+        }
+
+        if (isRedTrain)
+        {
+            if (currentStopId == Stops.Count)
+            {
+                currentStopId = 0;
+            }
+        }
+        else if (currentStopId == Stops.Count - 1)
+        {
+            forward = false;
+        }
+        else if (currentStopId == 0)
+        {
+            forward = true;
         }
     }
 
-    public void MoveTrainToNextStop()
+    IEnumerator trainPause()
     {
-        if (readyToMove != true)
-            return;
-
-        if (startDestination != Stops[currentStopId])
-        {
-            float choochoo = movementSpeed * Time.deltaTime;
-            transform.position = Vector3.MoveTowards(transform.position, Stops[currentStopId].position, choochoo);
-        }
-    }
-
-    public void ReadyToMove(bool move)
-    {
-        readyToMove = move;
-    }
-
-    public bool CheckIfReadyToMove()
-    {
-        return readyToMove;
+        yield return new WaitForSeconds(pauseDuration); // wait for this amount of time
+        IncrementStopId(); // increment the stop id
+        trainIsPaused = null; // say the the timer is over
     }
 }

@@ -1,12 +1,13 @@
 using UnityEngine;
+using static Powerup;
 
 public class Powerup : MonoBehaviour
 {
     public enum PowerupType
-    { 
+    {
         speedIncrease,
-        paddleShrink,
-        multiBall
+            paddleShrink,
+            multiBall
     }
 
     public PowerupType type;
@@ -14,7 +15,7 @@ public class Powerup : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         switch (type)
-        { 
+        {
             case PowerupType.speedIncrease:
                 Debug.Log("Speed Increase");
                 break;
@@ -22,8 +23,9 @@ public class Powerup : MonoBehaviour
                 Debug.Log("Paddle Shrink");
                 break;
             case PowerupType.multiBall:
-                Debug.Log("multiBall");
+                Debug.Log("Multi Ball");
                 break;
         }
     }
+
 }
