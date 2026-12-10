@@ -1,28 +1,19 @@
 
 using UnityEngine;
 
+[DefaultExecutionOrder(-100)]
 public class MovingPlatform : MonoBehaviour
 {
-    public float moveDistance = 5f;
-    public float moveSpeed = 2f;
-    public Vector3 moveDirection = Vector3.right;
+    private Vector3 previousPosition;
 
-    private Vector3 startPosition;
-
-    void Start()
-    {
-        startPosition = transform.position;
-    }
+    public Vector3 FrameDelta { get; private set; }
 
     void Update()
     {
-        float movement = Mathf.PingPong(
-            Time.time * moveSpeed,
-            moveDistance
-        );
+        // Calculate exactly how far the platform moved this frame
+        FrameDelta = transform.position - previousPosition;
 
-        transform.position = startPosition +
-            moveDirection.normalized * movement;
+        previousPosition = transform.position;
     }
 
     void OnTriggerEnter(Collider other)
