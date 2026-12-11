@@ -1,32 +1,29 @@
 using System.Collections;
 using System.Runtime.ConstrainedExecution;
+using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
 using UnityEditor.Hardware;
 using UnityEngine;
+using UnityEngine.UIElements;
+using static UnityEngine.UI.Image;
 
 public class Passenger : MonoBehaviour
 {
     public enum PassengerMovementType
     {
         Default,
-        //THIS EXISTS SO IT'S EASIER TO RUN INTO PASSENGERS DURING PLAYTESTING. IT ISN'T FOR THE FINAL GAME.
-        RoadRage
+        Anxious,
+        Aggressive
     }
     public PassengerMovementType passengerMovementType;
-    public float MovementSpeed;
-    public float MovementDistance;
-    public float MaxRadius;
-    public float AveragePauseTime;
-
-    private Vector3 startingPoint;
-    private Vector3 currentDirection;
+    public float movementSpeed;
     private Vector3 targetPos;
-    private bool isNavigating;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private Player player;
+
     void Start()
     {
-        isNavigating = true;
-        startingPoint = transform.position;
-        targetPos = GetTargetPos();
+        player = FindFirstObjectByType<Player>();
+        targetPos = player.transform.position;
     }
 
     // Update is called once per frame
@@ -36,62 +33,44 @@ public class Passenger : MonoBehaviour
     }
     void Navigate()
     {
-        if(passengerMovementType == PassengerMovementType.Default)
+        if (IsNearTargetPosition())
         {
-            NavigateDefault();
+            targetPos = GetNewTargetPosition();
         }
         else
         {
-            NavigateRoadRage();
+            var currentDirection = Vector3.up;
+            currentDirection = targetPos - transform.position;
+            Move(currentDirection.normalized);
         }
+
     }
-    void NavigateDefault()
+    bool IsNearTargetPosition()
     {
-        if (!isNavigating)
+        return Vector3.Distance(targetPos, transform.position) < 1;
+    }
+    Vector3 GetNewTargetPosition()
+    {
+        var newPosition = new Vector3();
+        if (passengerMovementType == PassengerMovementType.Default)
         {
-            return;
+            var randomDistance = Random.Range(20f, 100f);
+            newPosition = player.transform.position + (Random.onUnitSphere * randomDistance);
+            newPosition.y = player.transform.position.y;
         }
-        if (Vector3.Distance(transform.position, targetPos) > 0.1f)
+        else if (passengerMovementType == PassengerMovementType.Anxious)
         {
-            Move(currentDirection);
+            newPosition = (2*transform.position) - player.transform.position;
         }
         else
         {
-            StartCoroutine(PauseNavigation());
+            newPosition = player.transform.position;
         }
-    }
-    void NavigateRoadRage()
-    {
-        var player = FindFirstObjectByType<Player>();
-        if (player != null)
-        {
-            var direction = player.transform.position - transform.position;
-            transform.position += direction * MovementSpeed;
-        }
-    }
-    Vector3 GetTargetPos()
-    {
-        var rotation = Quaternion.AngleAxis(Random.Range(-180,180),Vector3.up);
-        currentDirection = rotation * transform.forward;
-        return transform.position + currentDirection * MovementDistance;
-    }
-    bool IsWithinDistance(Vector3 targetPos)
-    {
-        return Vector3.Distance(targetPos, startingPoint) < MaxRadius;
-    }
-    IEnumerator PauseNavigation()
-    {
-        isNavigating = false;
-        yield return new WaitForSeconds(AveragePauseTime * Random.Range(0.75f,1.25f));
-        isNavigating = true;
-        do
-        {
-            targetPos = GetTargetPos();
-        } while (!IsWithinDistance(targetPos));
+        return newPosition;
     }
     void Move(Vector3 direction)
     {
-        transform.position += direction * MovementSpeed;
+        transform.position += direction * (movementSpeed / 100);
     }
 
     void OnCollisionEnter(Collision collision)
