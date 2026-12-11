@@ -17,6 +17,10 @@ public class Player : MonoBehaviour
     float xDirection;
     float zDirection;
 
+    public float GroundedDistance;
+
+    public float jumpSpeed;
+
     Quaternion yRotation;
 
     public Vector3 velocity;
@@ -25,6 +29,7 @@ public class Player : MonoBehaviour
     public KeyCode rightKey;
     public KeyCode upKey;
     public KeyCode downKey;
+    public KeyCode jumpKey;
 
     public Rigidbody playerRigidBody;
 
@@ -60,10 +65,24 @@ public class Player : MonoBehaviour
 
         //checking for movement keys
 
-        
+        if (Input.GetKeyDown(jumpKey) && IsGrounded())
+        {
+            Jump();
+        }
 
         MoveAndSlide();
 
+    }
+
+    private bool IsGrounded()
+    {
+        return Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, GroundedDistance);
+    }
+
+    private void Jump()
+    {
+        velocity = new Vector3(playerRigidBody.linearVelocity.x, jumpSpeed, playerRigidBody.linearVelocity.z);
+        playerRigidBody.linearVelocity = velocity;
     }
 
     public void MoveAndSlide()
@@ -95,11 +114,17 @@ public class Player : MonoBehaviour
             zDirection = 0; 
         }
 
+        float accelerationFactor = 1.0f;
+        if (!IsGrounded())
+        {
+            accelerationFactor = 0.05f;
+        }
+
         // compair that to the directions the player is trying to move it
         if ( leftOrRight == xDirection || xDirection == 0 )
         {
             // if the player is moving in the desired direction add acceleration and cap speed
-            xVelocity += leftOrRight * mAcceleration;
+            xVelocity += leftOrRight * mAcceleration * accelerationFactor;
             if (xVelocity > mSpeed)
             {
                 xVelocity = mSpeed;
@@ -114,11 +139,11 @@ public class Player : MonoBehaviour
         {
             if (xVelocity > 0)
             {
-                xVelocity -= mAcceleration;
+                xVelocity -= mAcceleration * accelerationFactor;
             }
             else if (xVelocity < 0)
             {
-                xVelocity += mAcceleration;
+                xVelocity += mAcceleration * accelerationFactor;
             }
             //  if we're going slow set speed to zero
             if (math.abs(xVelocity) < mSpeed / 2)
@@ -129,7 +154,7 @@ public class Player : MonoBehaviour
 
         if ( upOrDown == zDirection || zDirection == 0 )
         {
-            zVelocity += upOrDown * mAcceleration;
+            zVelocity += upOrDown * mAcceleration * accelerationFactor;
             if (zVelocity > mSpeed)
             {
                 zVelocity = mSpeed;
@@ -143,11 +168,11 @@ public class Player : MonoBehaviour
         {
             if (zVelocity > 0)
             {
-                zVelocity -= mAcceleration;
+                zVelocity -= mAcceleration * accelerationFactor;
             }
             else if (zVelocity < 0)
             {
-                zVelocity += mAcceleration;
+                zVelocity += mAcceleration * accelerationFactor;
             }
             //  if we're going slow set speed to zero
             if (math.abs(zVelocity) < mSpeed / 2)
@@ -156,13 +181,15 @@ public class Player : MonoBehaviour
             }
         }
 
-        velocity = new Vector3(xVelocity, 0, zVelocity);
+        velocity = new Vector3(xVelocity, playerRigidBody.linearVelocity.y, zVelocity);
         playerRigidBody.linearVelocity = velocity;
 
         Quaternion desiredRotation = Quaternion.Euler(0f, GetRotation(), 0f);
         yRotation = playerRigidBody.rotation;
 
-        if (desiredRotation != yRotation && velocity != new Vector3(0.0f, 0.0f, 0.0f ))
+
+
+        if (desiredRotation != yRotation && !(velocity.x == 0 && velocity.z == 0) )
         {
             playerRigidBody.rotation = Quaternion.Slerp(yRotation, desiredRotation, 0.03125f);
         }
