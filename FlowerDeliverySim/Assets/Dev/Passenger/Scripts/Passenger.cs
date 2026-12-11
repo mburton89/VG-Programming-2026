@@ -5,7 +5,13 @@ using UnityEngine;
 
 public class Passenger : MonoBehaviour
 {
-
+    public enum PassengerMovementType
+    {
+        Default,
+        //THIS EXISTS SO IT'S EASIER TO RUN INTO PASSENGERS DURING PLAYTESTING. IT ISN'T FOR THE FINAL GAME.
+        RoadRage
+    }
+    public PassengerMovementType passengerMovementType;
     public float MovementSpeed;
     public float MovementDistance;
     public float MaxRadius;
@@ -30,6 +36,17 @@ public class Passenger : MonoBehaviour
     }
     void Navigate()
     {
+        if(passengerMovementType == PassengerMovementType.Default)
+        {
+            NavigateDefault();
+        }
+        else
+        {
+            NavigateRoadRage();
+        }
+    }
+    void NavigateDefault()
+    {
         if (!isNavigating)
         {
             return;
@@ -41,6 +58,15 @@ public class Passenger : MonoBehaviour
         else
         {
             StartCoroutine(PauseNavigation());
+        }
+    }
+    void NavigateRoadRage()
+    {
+        var player = FindFirstObjectByType<Player>();
+        if (player != null)
+        {
+            var direction = player.transform.position - transform.position;
+            transform.position += direction * MovementSpeed;
         }
     }
     Vector3 GetTargetPos()
@@ -70,18 +96,22 @@ public class Passenger : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.TryGetComponent(out Passenger/*replace with player soon*/ player))
+        if (collision.gameObject.TryGetComponent(out Player player))
         {
-
+            CollideWithPlayer(player);
         }
         else if (collision.gameObject.TryGetComponent(out Passenger passenger))
         {
             CollideWithOtherPassenger(passenger);
         }
     }
-    void CollideWithPlayer()
+    void CollideWithPlayer(Player player)
     {
-    
+        var itemPickerUpper = player.itemPickerUpper;
+        if (itemPickerUpper.activeItem != null)
+        {
+            itemPickerUpper.DropItem();
+        }
     }
     void CollideWithOtherPassenger(Passenger passenger)
     {

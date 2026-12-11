@@ -28,6 +28,7 @@ public class Player : MonoBehaviour
 
     public Rigidbody playerRigidBody;
 
+    public ItemPickerUpper itemPickerUpper;
     //public Customer activeCustomer;
 
     public void Update()
