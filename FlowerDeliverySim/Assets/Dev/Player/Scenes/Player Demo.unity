@@ -352,7 +352,7 @@ Transform:
   m_GameObject: {fileID: 1412911996}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.29331, y: -1, z: -0.22055}
+  m_LocalPosition: {x: -1.29331, y: -0.98, z: -0.22055}
   m_LocalScale: {x: 100, y: 1, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -639,7 +639,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   mSpeed: 10
-  mAcceleration: 1
+  mAcceleration: 0.35
   GroundedDistance: 1.01
   jumpSpeed: 6
   velocity: {x: 0, y: 0, z: 0}

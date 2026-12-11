@@ -117,7 +117,7 @@ public class Player : MonoBehaviour
         float accelerationFactor = 1.0f;
         if (!IsGrounded())
         {
-            accelerationFactor = 0.05f;
+            accelerationFactor = 0.052f;
         }
 
         // compair that to the directions the player is trying to move it
@@ -197,7 +197,7 @@ public class Player : MonoBehaviour
 
     public float GetRotation ()
     {
-        float radians = MathF.Atan2(-zDirection, xDirection);
+        float radians = MathF.Atan2(-upOrDown, leftOrRight);
         float degrees = radians * Mathf.Rad2Deg;
         return degrees;
     }

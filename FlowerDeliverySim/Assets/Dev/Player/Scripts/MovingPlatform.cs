@@ -9,6 +9,8 @@ public class MovingPlatform : MonoBehaviour
 
     private Vector3 startPosition;
 
+    //public Vector3 velocity;
+
     void Start()
     {
         startPosition = transform.position;
@@ -16,6 +18,7 @@ public class MovingPlatform : MonoBehaviour
 
     void Update()
     {
+        //Vector3 previousPostion = transform.position;
         float movement = Mathf.PingPong(
             Time.time * moveSpeed,
             moveDistance
@@ -23,6 +26,8 @@ public class MovingPlatform : MonoBehaviour
 
         transform.position = startPosition +
             moveDirection.normalized * movement;
+        //velocity = new Vector3 (transform.position.x - previousPostion.x, transform.position.y - previousPostion.y, transform.position.z - previousPostion.z);
+        //print(velocity.x);
     }
 
     void OnTriggerEnter(Collider other)
@@ -37,7 +42,13 @@ public class MovingPlatform : MonoBehaviour
     {
         if (other.gameObject.tag.Equals("Player"))
         {
+            //Vector3 otherRB = other.GetComponent<Rigidbody>().linearVelocity;
+            //float previousXVelocity = otherRB.x;
             other.gameObject.transform.parent = null;
+            //other.GetComponent<Rigidbody>().linearVelocity = new Vector3 (otherRB.x + velocity.x, otherRB.y + velocity.y, otherRB.z + velocity.z);
+            
+            //print (otherRB.x);
+            //print (previousXVelocity);
         }
     }
 }
