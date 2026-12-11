@@ -20,11 +20,6 @@ public class TrainMovement : MonoBehaviour
     private bool forward = true;
     private Coroutine trainIsPaused; // Coroutine variable that gets the pause timer assigned to it
 
-    private void Start()
-    {
-
-    }
-
     private void FixedUpdate()
     {
         float choochoo = movementSpeed * Time.deltaTime;
