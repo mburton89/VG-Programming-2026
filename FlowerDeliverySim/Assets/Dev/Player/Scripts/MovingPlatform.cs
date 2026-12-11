@@ -6,12 +6,12 @@ public class MovingPlatform : MonoBehaviour
 {
     private Vector3 previousPosition;
 
-    public Vector3 FrameDelta { get; private set; }
+    public Vector3 PositionDelta { get; private set; }
 
     void Update()
     {
         // Calculate exactly how far the platform moved this frame
-        FrameDelta = transform.position - previousPosition;
+        PositionDelta = transform.position - previousPosition;
 
         previousPosition = transform.position;
     }
@@ -30,5 +30,10 @@ public class MovingPlatform : MonoBehaviour
         {
             other.gameObject.transform.parent = null;
         }
+    }
+    //gets velocity
+    Vector3 GetVelocity()
+    {
+        return PositionDelta / Time.deltaTime;
     }
 }
