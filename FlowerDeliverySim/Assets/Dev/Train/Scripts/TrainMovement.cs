@@ -1,41 +1,54 @@
-using NUnit.Framework;
-using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.LowLevelPhysics;
 
 public class TrainMovement : MonoBehaviour
 {
-    //public Transform startDestination;
+    [Header("Train Settings")]
     public List<Transform> Stops;
-    public float movementSpeed;
-    //public float brakingSpeed;
     public bool isRedTrain;
     public float pauseDuration = 5f;
+    public float travelDuration = 5f;
 
     private int currentStopId;
     private bool forward = true;
-    private Coroutine trainIsPaused; // Coroutine variable that gets the pause timer assigned to it
+    private Coroutine trainIsPaused;
+    private Coroutine trainMovement;
 
-    private void FixedUpdate()
+    private void Start()
     {
-        float choochoo = movementSpeed * Time.deltaTime;
+        trainMovement = StartCoroutine(MoveToStop());
+    }
 
-        transform.position = Vector3.MoveTowards(transform.position, Stops[currentStopId].position, choochoo);
-
-        if (transform.position == Stops[currentStopId].position)
+    private IEnumerator MoveToStop()
+    {
+        while (true)
         {
-            //Wait here
-            if (trainIsPaused == null) // check if a pause timer currently exists
-                trainIsPaused = StartCoroutine(trainPause()); // assign the new timer to the coroutine (timer) variable
-            //IncrementStopId();
+            Vector3 startPosition = transform.position;
+            Vector3 targetPosition = Stops[currentStopId].position;
+
+            float elapsedTime = 0f;
+
+            while (elapsedTime < travelDuration)
+            {
+                elapsedTime += Time.deltaTime;
+
+                float percentageOfDistanceTraveled = Mathf.Clamp01(elapsedTime / travelDuration);
+
+                transform.position = Vector3.Lerp(startPosition, targetPosition, percentageOfDistanceTraveled);
+
+                yield return null;
+            }
+
+            transform.position = targetPosition;
+
+            trainIsPaused = StartCoroutine(TrainPause());
+
+            yield return trainIsPaused;
         }
     }
-    
-    void IncrementStopId()
+
+    private void IncrementStopId()
     {
         if (forward)
         {
@@ -63,7 +76,7 @@ public class TrainMovement : MonoBehaviour
         }
     }
 
-    IEnumerator trainPause()
+    private IEnumerator TrainPause()
     {
         yield return new WaitForSeconds(pauseDuration); // wait for this amount of time
         IncrementStopId(); // increment the stop id

@@ -170222,9 +170222,9 @@ MonoBehaviour:
   - {fileID: 596614578}
   - {fileID: 2104934997}
   - {fileID: 1130977607}
-  movementSpeed: 1
   isRedTrain: 0
   pauseDuration: 5
+  travelDuration: 5
 --- !u!65 &1161980874
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -234052,9 +234052,9 @@ MonoBehaviour:
   - {fileID: 1437970189}
   - {fileID: 1036619300}
   - {fileID: 674812777}
-  movementSpeed: 1
   isRedTrain: 0
   pauseDuration: 5
+  travelDuration: 5
 --- !u!65 &1770043960
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -234199,9 +234199,9 @@ MonoBehaviour:
   - {fileID: 302267212}
   - {fileID: 992629504}
   - {fileID: 2013100059}
-  movementSpeed: 1
-  isRedTrain: 0
+  isRedTrain: 1
   pauseDuration: 5
+  travelDuration: 5
 --- !u!65 &1783615509
 BoxCollider:
   m_ObjectHideFlags: 0

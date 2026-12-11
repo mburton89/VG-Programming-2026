@@ -9449,6 +9449,11 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!1 &8622272 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5493918551958795130, guid: 96031cca61978a94ab305752e843e4e7, type: 3}
+  m_PrefabInstance: {fileID: 6797159878048831037}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &11855585
 GameObject:
   m_ObjectHideFlags: 0
@@ -9749,7 +9754,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -129789,6 +129794,7 @@ GameObject:
   - component: {fileID: 680210491}
   - component: {fileID: 680210490}
   - component: {fileID: 680210489}
+  - component: {fileID: 680210493}
   m_Layer: 0
   m_Name: Plane
   m_TagString: Untagged
@@ -129889,6 +129895,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &680210493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 680210488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bd70f38cdf17ed44a51d6806c2463d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaneGrid
+  gridDensity: 200
+  setDressingPrefabs:
+  - {fileID: 689507411}
+  - {fileID: 1339652187}
+  - {fileID: 1507784077}
+  - {fileID: 8622272}
+  objectDensity: 50
+--- !u!1 &689507411 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2332496042830532254, guid: 96758330f65420044ad1e098932c993d, type: 3}
+  m_PrefabInstance: {fileID: 290056224448678650}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &691609863
 Mesh:
   m_ObjectHideFlags: 0
@@ -140492,6 +140522,38 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!1 &923873786
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 923873787}
+  m_Layer: 0
+  m_Name: Main Camera Piviot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &923873787
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 923873786}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1450134673}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &945589771
 Mesh:
   m_ObjectHideFlags: 0
@@ -176108,6 +176170,11 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!1 &1339652187 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9103322267130259829, guid: 49e83c3930cca164999df3b71428d1fe, type: 3}
+  m_PrefabInstance: {fileID: 6486540650682206155}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1399929086
 GameObject:
   m_ObjectHideFlags: 0
@@ -176488,7 +176555,6 @@ GameObject:
   - component: {fileID: 1450134672}
   - component: {fileID: 1450134671}
   - component: {fileID: 1450134670}
-  - component: {fileID: 1450134669}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -176496,22 +176562,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1450134669
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1450134668}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cafa2284ebe5cb74496ce7c1412e39bc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraFollowPlayer
-  player: {fileID: 1635671762}
-  mainCamera: {fileID: 1450134673}
-  xOffset: -2.92
-  zOffset: -10
 --- !u!114 &1450134670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -176628,7 +176678,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 923873787}
   m_LocalEulerAnglesHint: {x: 25, y: 15, z: 0}
 --- !u!1 &1460237715
 GameObject:
@@ -186494,6 +186544,11 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1507784077 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5959155335195460043, guid: ccf80c818e96a1c43b21978e5c0c828e, type: 3}
+  m_PrefabInstance: {fileID: 2229131363226329096}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1509139392
 GameObject:
   m_ObjectHideFlags: 0
@@ -243302,7 +243357,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47bddb6c10839ae4d9bf9686efeb66af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  instance: {fileID: 0}
+  mainCameraPivot: {fileID: 923873787}
+  mainCameraTurnSpeed: 1
+  groundPlane: {fileID: 0}
+  setDressingPrefabs: []
+  densityOfSetDressing: 0
 --- !u!4 &1990223168
 Transform:
   m_ObjectHideFlags: 0
@@ -261734,7 +261793,6 @@ SceneRoots:
   - {fileID: 2014141709}
   - {fileID: 1635671762}
   - {fileID: 680210492}
-  - {fileID: 1450134673}
   - {fileID: 538970878}
   - {fileID: 1902776322}
   - {fileID: 290056224448678650}
@@ -261746,3 +261804,4 @@ SceneRoots:
   - {fileID: 617562843}
   - {fileID: 982108558}
   - {fileID: 1990223168}
+  - {fileID: 923873787}
