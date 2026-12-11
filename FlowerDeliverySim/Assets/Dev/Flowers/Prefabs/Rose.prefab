@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2035853442286525983}
   - component: {fileID: 6484205262916639211}
   - component: {fileID: 7523542242049939642}
+  - component: {fileID: 2177367273952049462}
   m_Layer: 0
   m_Name: Rose
   m_TagString: Flower
@@ -128,12 +129,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ba7bbc7a8f6a8742baf618f75d24524, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Flower
+  bobSpeed: 2
+  bobHeight: 0.15
   flowerType: 0
   flowerCurrentHealth: 100
   degradationRate: 0.01
   finalScore: 0
   pointValue: 20
   fallDamage: 20
+  isHeld: 0
   healthBarFill: {fileID: 5475894608581740572}
 --- !u!54 &7523542242049939642
 Rigidbody:
@@ -162,6 +166,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &2177367273952049462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 788956288831153913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5914a9ca0ad9114bb958e5e4aaf1380, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickUpabbleItem
 --- !u!1 &3417091102365130027
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,7 +1,7 @@
 using UnityEngine;
-
 public class PickUpabbleItem : MonoBehaviour
 {
+    public bool delivered;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

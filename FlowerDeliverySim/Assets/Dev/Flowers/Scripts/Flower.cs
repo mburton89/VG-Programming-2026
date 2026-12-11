@@ -91,6 +91,31 @@ public class Flower : MonoBehaviour
             Debug.Log("Final Score:" + finalScore);
         }
     }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Customer"))
+        {
+            if (!isHeld)
+            {
+                //Runs the final point calculation
+                FinalPoints();
+                Debug.Log("Flower delivered! Points: " + finalScore);
+
+                //Attaches the flower to the customer instead of the player
+                transform.SetParent(other.transform);
+
+                //Turns off the flowers physics
+                rb.useGravity = false;
+                rb.isKinematic = true;
+
+                //Stops flowers from moving ever again after given to the customer
+                rb.constraints = RigidbodyConstraints.FreezeAll;
+
+                //Stop Flowers from being re-pickued up
+                isHeld = true;
+            }
+        }
+    }
     void ToggleIsHeld()
     {
         if (isHeld)
@@ -120,7 +145,6 @@ public class Flower : MonoBehaviour
             rb.constraints = RigidbodyConstraints.FreezeRotation;
             rb.useGravity = false;
         }
-
     }
     void Update()
     {
