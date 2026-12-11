@@ -22,7 +22,7 @@ public class ItemPickerUpper : MonoBehaviour
             TryToPickUpItem();
         }
 
-        if (Input.GetKeyDown(KeyCode.Q))
+        if (Input.GetKeyDown(KeyCode.Q) && activeItem != null)
         {
             DropItem();
         }
@@ -47,9 +47,14 @@ public class ItemPickerUpper : MonoBehaviour
     {
         if (potentialCustomer != null)
         {
+            Debug.Log("activeItem " + activeItem);
+            Debug.Log("potentialCustomer " + potentialCustomer);
             activeItem.transform.SetParent(potentialCustomer.transform);
             Debug.Log("You delivered the flower!");
             activeItem.GetComponent<PickUpabbleItem>().delivered = true;
+            
+            //Adds the score of the item to the score manager
+            ScoreManager.Instance.UpdateScore(activeItem.GetComponent<PickUpabbleItem>().scoreValue);
         }
         else 
         {
