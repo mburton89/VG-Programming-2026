@@ -51,7 +51,7 @@ public class MovingPlatform : MonoBehaviour
             Vector3 velocity = GetVelocity();
             print(velocity);
             Vector3 playerVelocity = other.attachedRigidbody.linearVelocity;
-            other.attachedRigidbody.linearVelocity = new Vector3(1, playerVelocity.y, 1);
+            other.attachedRigidbody.linearVelocity = velocity;
             other.gameObject.transform.parent = null;
         }
     }
