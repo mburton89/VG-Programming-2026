@@ -7,6 +7,7 @@ public class Player : MonoBehaviour
 {
     public float mSpeed;
     public float mAcceleration;
+    public float airAccelerationFactor;
     
     float leftOrRight;
     float upOrDown;
@@ -118,7 +119,7 @@ public class Player : MonoBehaviour
         float accelerationFactor = 1.0f;
         if (!IsGrounded())
         {
-            accelerationFactor = 0.052f;
+            accelerationFactor = airAccelerationFactor;
         }
 
         // compair that to the directions the player is trying to move it
@@ -190,7 +191,7 @@ public class Player : MonoBehaviour
 
 
 
-        if (desiredRotation != yRotation && !(velocity.x == 0 && velocity.z == 0) )
+        if (desiredRotation != yRotation && !(leftOrRight == 0 && upOrDown == 0) )
         {
             playerRigidBody.rotation = Quaternion.Slerp(yRotation, desiredRotation, 0.03125f);
         }

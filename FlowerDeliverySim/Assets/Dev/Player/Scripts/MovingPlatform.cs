@@ -4,12 +4,32 @@ using UnityEngine;
 [DefaultExecutionOrder(-100)]
 public class MovingPlatform : MonoBehaviour
 {
+    public float moveDistance = 5f;
+    public float moveSpeed = 2f;
+    public Vector3 moveDirection = Vector3.right;
+
+    private Vector3 startPosition;
+
     private Vector3 previousPosition;
 
     public Vector3 PositionDelta { get; private set; }
 
+    void Start()
+    {
+        startPosition = transform.position;
+    }
+
     void Update()
     {
+        float movement = Mathf.PingPong(
+            Time.time * moveSpeed,
+            moveDistance
+        );
+
+        transform.position = startPosition +
+            moveDirection.normalized * movement;
+
+
         // Calculate exactly how far the platform moved this frame
         PositionDelta = transform.position - previousPosition;
 
@@ -28,6 +48,10 @@ public class MovingPlatform : MonoBehaviour
     {
         if (other.gameObject.tag.Equals("Player"))
         {
+            Vector3 velocity = GetVelocity();
+            print(velocity);
+            Vector3 playerVelocity = other.attachedRigidbody.linearVelocity;
+            other.attachedRigidbody.linearVelocity = new Vector3(1, playerVelocity.y, 1);
             other.gameObject.transform.parent = null;
         }
     }

@@ -240,9 +240,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 127918451}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84e64df681a9d4e4f8edf73672953eb6, type: 3}
+  m_Script: {fileID: 11500000, guid: a6d94c0a5b192d345a0db7d81cec9dea, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform1
+  m_EditorClassIdentifier: Assembly-CSharp::MovingPlatform
   moveDistance: 5
   moveSpeed: 2
   moveDirection: {x: 1, y: 0, z: 0}
@@ -640,6 +640,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   mSpeed: 10
   mAcceleration: 0.35
+  airAccelerationFactor: 0.1
   GroundedDistance: 1.01
   jumpSpeed: 6
   velocity: {x: 0, y: 0, z: 0}
@@ -649,6 +650,7 @@ MonoBehaviour:
   downKey: 274
   jumpKey: 32
   playerRigidBody: {fileID: 2087639781}
+  itemPickerUpper: {fileID: 0}
 --- !u!54 &2087639781
 Rigidbody:
   m_ObjectHideFlags: 0
