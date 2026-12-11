@@ -9479,7 +9479,7 @@ Transform:
   m_GameObject: {fileID: 9562070}
   serializedVersion: 2
   m_LocalRotation: {x: 1.110223e-17, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.688, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.25, y: 2, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -67180,7 +67180,7 @@ Transform:
   m_GameObject: {fileID: 344518019}
   serializedVersion: 2
   m_LocalRotation: {x: 1.110223e-17, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 3.44, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.25, y: 10, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -83813,7 +83813,7 @@ Transform:
   m_GameObject: {fileID: 386904150}
   serializedVersion: 2
   m_LocalRotation: {x: 1.110223e-17, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.688, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.25, y: 2, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -170223,9 +170223,9 @@ MonoBehaviour:
   - {fileID: 596614578}
   - {fileID: 2104934997}
   - {fileID: 1130977607}
-  movementSpeed: 5
   isRedTrain: 0
   pauseDuration: 5
+  travelDuration: 5
 --- !u!65 &1161980874
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -170312,7 +170312,7 @@ Transform:
   m_GameObject: {fileID: 1161980872}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 20, y: 0, z: -40}
+  m_LocalPosition: {x: 80, y: 0, z: -160}
   m_LocalScale: {x: 4, y: 0.5, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -171639,7 +171639,7 @@ Transform:
   m_GameObject: {fileID: 1220173757}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 20, y: 0, z: -160}
+  m_LocalPosition: {x: 80, y: 0, z: -160}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -211471,10 +211471,10 @@ MonoBehaviour:
   mSpeed: 10
   mAcceleration: 1
   velocity: {x: 0, y: 0, z: 0}
-  leftKey: 276
-  rightKey: 275
-  upKey: 273
-  downKey: 274
+  leftKey: 97
+  rightKey: 100
+  upKey: 119
+  downKey: 115
   playerRigidBody: {fileID: 1635671757}
 --- !u!65 &1635671759
 BoxCollider:
@@ -234053,9 +234053,9 @@ MonoBehaviour:
   - {fileID: 1437970189}
   - {fileID: 1036619300}
   - {fileID: 674812777}
-  movementSpeed: 5
   isRedTrain: 0
   pauseDuration: 5
+  travelDuration: 5
 --- !u!65 &1770043960
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -234142,7 +234142,7 @@ Transform:
   m_GameObject: {fileID: 1770043957}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -40, y: 0, z: 0}
+  m_LocalPosition: {x: -160, y: 0, z: 0}
   m_LocalScale: {x: 4, y: 0.1, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -234200,9 +234200,9 @@ MonoBehaviour:
   - {fileID: 302267212}
   - {fileID: 992629504}
   - {fileID: 2013100059}
-  movementSpeed: 5
   isRedTrain: 1
   pauseDuration: 5
+  travelDuration: 5
 --- !u!65 &1783615509
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -234289,7 +234289,7 @@ Transform:
   m_GameObject: {fileID: 1783615506}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 20}
+  m_LocalPosition: {x: 0, y: 0, z: 80}
   m_LocalScale: {x: 4, y: 0.5, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -254820,8 +254820,8 @@ Transform:
   m_GameObject: {fileID: 1941417884}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 12.52, y: 0, z: -160.79}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 25}
+  m_LocalPosition: {x: 40.02, y: 0, z: -160.79}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 80}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 538970878}
