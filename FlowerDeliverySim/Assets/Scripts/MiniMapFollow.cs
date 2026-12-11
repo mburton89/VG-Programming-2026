@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MiniMapCamera : MonoBehaviour
+public class MiniMapFollow : MonoBehaviour
 {
     public Transform player;
 
