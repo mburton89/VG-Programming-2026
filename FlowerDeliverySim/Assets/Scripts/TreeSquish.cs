@@ -11,6 +11,9 @@ public class TreeSquish : MonoBehaviour
     void Start()
     {
         startScale = transform.localScale;
+
+        squishAmount *= Random.RandomRange(0.8f, 1.2f);
+        speed *= Random.RandomRange(0.8f, 1.2f);
     }
 
     // Update is called once per frame

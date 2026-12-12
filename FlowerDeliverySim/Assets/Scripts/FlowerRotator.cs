@@ -10,6 +10,9 @@ public class FlowerRotator : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        maxAngle *= Random.Range(0.8f, 1.2f);
+        speed *= Random.Range(0.8f, 1.2f);
+
         startRotation = transform.localRotation;
     }
 
