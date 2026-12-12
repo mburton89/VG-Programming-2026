@@ -1,10 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ItemPickerUpper : MonoBehaviour
 {
     public GameObject potentialItemToPickUp;
+    public GameObject potentialCustomer;
     public GameObject activeItem;
-
     public Transform positionToHoldItem;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -18,14 +19,12 @@ public class ItemPickerUpper : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Return))
         {
-            if (activeItem == null)
-            {
-                TryToPickUpItem();
-            }
-            else
-            {
-                DropItem();
-            }
+            TryToPickUpItem();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Q) && activeItem != null)
+        {
+            DropItem();
         }
     }
 
@@ -46,16 +45,35 @@ public class ItemPickerUpper : MonoBehaviour
 
     public void DropItem()
     {
-        activeItem.transform.SetParent(null);
-        activeItem.transform.position = new Vector3(activeItem.transform.position.x, 0, activeItem.transform.position.z);
+        if (potentialCustomer != null)
+        {
+            Debug.Log("activeItem " + activeItem);
+            Debug.Log("potentialCustomer " + potentialCustomer);
+            activeItem.transform.SetParent(potentialCustomer.transform);
+            Debug.Log("You delivered the flower!");
+            activeItem.GetComponent<PickUpabbleItem>().delivered = true;
+            
+            //Adds the score of the item to the score manager
+            ScoreManager.Instance.UpdateScore(activeItem.GetComponent<PickUpabbleItem>().scoreValue);
+        }
+        else 
+        {
+            activeItem.transform.SetParent(null);
+            activeItem.transform.position = new Vector3(activeItem.transform.position.x, 0, activeItem.transform.position.z);
+        }
+        activeItem = null;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.GetComponent<PickUpabbleItem>())
+        if (other.GetComponent<PickUpabbleItem>() && !other.GetComponent<PickUpabbleItem>().delivered)
         {
             potentialItemToPickUp = other.gameObject;
             Debug.LogWarning("There's an item we can pick up -- Press Enter to pick it up");
+        }
+        if (other.tag == "Customer")
+        {
+            potentialCustomer = other.gameObject;
         }
     }
 
@@ -74,6 +92,11 @@ public class ItemPickerUpper : MonoBehaviour
             }
 
             Debug.LogWarning("No more item to pick up");
+        }
+
+        if (other.gameObject.tag == "Customer")
+        {
+            potentialCustomer = null;
         }
     }
 }
