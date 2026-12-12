@@ -158,38 +158,22 @@ public class Player : MonoBehaviour
         }
 
         velocity = new Vector3(xVelocity, 0, zVelocity);
-        //playerRigidBody.position += velocity;
         playerRigidBody.linearVelocity = velocity;
 
         Quaternion desiredRotation = Quaternion.Euler(0f, GetRotation(), 0f);
         yRotation = playerRigidBody.rotation;
 
-        //float rightCheck = desiredRotation - yRotation;
-        //float leftCheck = yRotation - desiredRotation + 180;
-        //if leftCheck is bigger than rightCheck, turn character counterclockwise, else if rightCheck is bigger than leftCheck, turn clockwise
-
-        //if (desiredRotation != yRotation && velocity != new Vector3(0.0f, 0.0f, 0.0f ))
-        //{
-        //    if (leftCheck < rightCheck)
-        //    {
-        //        Debug.Log("current clockwise difference is " + (yRotation - desiredRotation));
-        //        yRotation = Mathf.Lerp(yRotation, desiredRotation, 0.0625f);
-        //    }
-        //    else if (rightCheck < leftCheck)
-        //    {
-        //        Debug.Log("current counterclockwise difference is " + (yRotation - desiredRotation));
-        //        yRotation = Mathf.Lerp(yRotation, desiredRotation, 0.0625f);
-
-        //    }
-        //}
-
-        playerRigidBody.rotation = Quaternion.Slerp(yRotation, desiredRotation, 0.125f); // there's still problems
+        if (desiredRotation != yRotation && velocity != new Vector3(0.0f, 0.0f, 0.0f ))
+        {
+            playerRigidBody.rotation = Quaternion.Slerp(yRotation, desiredRotation, 0.03125f);
+        }
     }
 
     public float GetRotation ()
     {
-        float radians = MathF.Atan2(zDirection, xDirection);
-        return radians;
+        float radians = MathF.Atan2(-zDirection, xDirection);
+        float degrees = radians * Mathf.Rad2Deg;
+        return degrees;
     }
 
     public void MakeDelivery()

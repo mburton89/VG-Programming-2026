@@ -1,16 +1,21 @@
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class Customer : MonoBehaviour
 {
     public float movementSpeed;
     //float angle;
-    public float maxDistanceX;
-    public float maxDistanceZ;
-    public float minDistanceX;
-    public float minDistanceZ;
+    private float maxDistanceX;
+    private float maxDistanceZ;
+    private float minDistanceX;
+    private float minDistanceZ;
     public Vector3 currentTarget;
+
+    [HideInInspector]
+    public Vector3 spawnLocation;
+    
 
     //float timeCounter = 0;
     public bool waiting = false;
@@ -18,7 +23,8 @@ public class Customer : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        currentTarget = new Vector3(Random.Range(minDistanceX, maxDistanceX), 1.5f, Random.Range(minDistanceZ, maxDistanceZ));
+        //currentTarget = new Vector3(Random.Range(minDistanceX, maxDistanceX), 1.5f, Random.Range(minDistanceZ, maxDistanceZ));
+        
         // fix with math? 
         // maybe reference CustomerSpawner
         // min/max distances within the spawn points
@@ -30,8 +36,10 @@ public class Customer : MonoBehaviour
     void Update()
     {
 
-        if (transform.position == currentTarget  &&waiting==false)
+        if (transform.position == currentTarget && waiting==false)
         {
+            Debug.Log("Move to new point");
+
             StartCoroutine(MoveToNewPoint());
             waiting = true;
         }
@@ -47,10 +55,17 @@ public class Customer : MonoBehaviour
 
     IEnumerator MoveToNewPoint()
     {
+        //CallList();
         yield return new WaitForSeconds(.5f);
+
+        minDistanceX = spawnLocation.x - 10;
+        maxDistanceX = spawnLocation.x + 10;
+        minDistanceZ = spawnLocation.z - 10;
+        maxDistanceZ = spawnLocation.z + 10;
 
         currentTarget = new Vector3(Random.Range(minDistanceX, maxDistanceX), 1.5f, Random.Range(minDistanceZ, maxDistanceZ));
         waiting = false;
+        
     }
 
 
@@ -74,10 +89,30 @@ public class Customer : MonoBehaviour
 
     }
 
-    
+    public void CallList()
+    {
+        //spawnLocation = FindObjectOfType<CustomerSpawner>().customerSpawnPoints;
+
+        if(spawnLocation == null)
+        {
+            Debug.Log(":(");
+        }
+    }
 
     public void HandlePlayerCollision()
     {
 
+    }
+
+
+
+    public float GetXAxis(List<GameObject>spawnLocation )
+    {
+        return transform.position.x;
+    }
+
+    public float GetZAxis(List<GameObject> spawnLocation)
+    {
+        return transform.position.z;
     }
 }

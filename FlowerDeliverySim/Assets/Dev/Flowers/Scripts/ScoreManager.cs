@@ -27,5 +27,6 @@ public class ScoreManager : MonoBehaviour
     {
         score += scoreToAdd;
         scoreText.text = scoreToAdd.ToString();
+        Debug.Log("Current Score: " + score);
     }    
 }
