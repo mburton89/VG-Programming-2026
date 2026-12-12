@@ -111,8 +111,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.8181238, y: 1, z: 2.7889404}
-  m_Center: {x: -0.016594887, y: 0, z: -0.035801798}
+  m_Size: {x: 1.0309596, y: 1, z: 1.0270987}
+  m_Center: {x: 0.012241006, y: 0, z: -0.011310231}
 --- !u!54 &-799923874036320466
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -135,7 +135,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 0
+  m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
@@ -153,9 +153,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Customer
   movementSpeed: 3
-  maxDistanceX: 10
-  maxDistanceZ: 10
-  minDistanceX: 1
-  minDistanceZ: 1
   currentTarget: {x: 0, y: 0, z: 0}
   waiting: 0
