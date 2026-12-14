@@ -6839,6 +6839,8 @@ GameObject:
   - component: {fileID: 6744979008354695895}
   - component: {fileID: 2148156054389976930}
   - component: {fileID: 6503506187919730166}
+  - component: {fileID: 4454979510835158208}
+  - component: {fileID: 5145788617558007670}
   m_Layer: 0
   m_Name: Flower - Pink
   m_TagString: Untagged
@@ -7731,6 +7733,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4542319564728256899}
   m_Mesh: {fileID: 0}
+--- !u!114 &4454979510835158208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4542319564728256899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5914a9ca0ad9114bb958e5e4aaf1380, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickUpabbleItem
+  delivered: 0
+  scoreValue: 10
+--- !u!65 &5145788617558007670
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4542319564728256899}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5167193224700140485
 GameObject:
   m_ObjectHideFlags: 0
@@ -16365,6 +16402,8 @@ GameObject:
   - component: {fileID: 7730737030525948027}
   - component: {fileID: 4062535836628828320}
   - component: {fileID: 1632050906382207424}
+  - component: {fileID: 7567047464554107289}
+  - component: {fileID: 112013554499941502}
   m_Layer: 0
   m_Name: Flower - Yellow
   m_TagString: Untagged
@@ -17257,6 +17296,41 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7900586745457165476}
   m_Mesh: {fileID: 0}
+--- !u!114 &7567047464554107289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7900586745457165476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5914a9ca0ad9114bb958e5e4aaf1380, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickUpabbleItem
+  delivered: 0
+  scoreValue: 10
+--- !u!65 &112013554499941502
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7900586745457165476}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8686524063501246841
 GameObject:
   m_ObjectHideFlags: 0

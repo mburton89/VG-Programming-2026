@@ -6,7 +6,7 @@ public class CameraFollowPlayer : MonoBehaviour
     public Transform mainCamera;
     public float xOffset;
     public float zOffset;
-    
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
