@@ -1998,7 +1998,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7469d8f1060f0145aa1759a8d81a023, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Customer
-  movementSpeed: 3
+  movementSpeed: 2.5
   currentTarget: {x: 0, y: 0, z: 0}
   spawnLocation: {x: 0, y: 0, z: 0}
   waiting: 0

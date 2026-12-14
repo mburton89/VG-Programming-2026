@@ -1,11 +1,4 @@
-using System.Collections;
-using System.Runtime.ConstrainedExecution;
-using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
-using UnityEditor.Hardware;
 using UnityEngine;
-using UnityEngine.UIElements;
-using static UnityEngine.UI.Image;
 
 public class Passenger : MonoBehaviour
 {
