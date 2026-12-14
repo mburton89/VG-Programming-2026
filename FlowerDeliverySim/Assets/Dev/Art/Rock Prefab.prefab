@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 3395841142324076752}
   - component: {fileID: 6596852012883811269}
   - component: {fileID: 1392285155561711074}
-  - component: {fileID: 6175387706403899302}
   m_Layer: 0
   m_Name: Rock Model
   m_TagString: Untagged
@@ -905,28 +904,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1275961815108553089}
   m_Mesh: {fileID: 0}
---- !u!64 &6175387706403899302
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1275961815108553089}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
 --- !u!1 &4350571314624602984
 GameObject:
   m_ObjectHideFlags: 0
@@ -940,7 +917,6 @@ GameObject:
   - component: {fileID: 1051941182192488953}
   - component: {fileID: 2813015552600417277}
   - component: {fileID: 9208898415666855304}
-  - component: {fileID: 2247139825889072023}
   m_Layer: 0
   m_Name: Rock Model
   m_TagString: Untagged
@@ -1831,28 +1807,6 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4350571314624602984}
-  m_Mesh: {fileID: 0}
---- !u!64 &2247139825889072023
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4350571314624602984}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
   m_Mesh: {fileID: 0}
 --- !u!1 &5643687311700028160
 GameObject:
