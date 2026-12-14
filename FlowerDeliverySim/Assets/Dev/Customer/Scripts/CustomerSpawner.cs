@@ -15,13 +15,14 @@ public class CustomerSpawner : MonoBehaviour
     private float minDistanceZ;
     private float maxDistanceZ;
 
-    public List<GameObject> customerSpawnPoints; 
+    public List<GameObject> customerSpawnPoints;
 
     //public int minCustomers;
     //public int maxCustomers;
 
     // use a for loop to spawn in customers for that level/day
 
+    public GameObject miniMapMarker;
     private void Awake()
     {
         Instance = this;
@@ -53,10 +54,10 @@ public class CustomerSpawner : MonoBehaviour
             minDistanceZ = GetZAxis(customerSpawnPoints) - 10;
             maxDistanceZ = GetZAxis(customerSpawnPoints) + 10;
 
-            yield return new WaitForSeconds(3);
+            yield return new WaitForSeconds(0.1f);
             float spawnXPoint = Random.Range(minDistanceX,maxDistanceX);
             float spawnZPoint = Random.Range(minDistanceZ, maxDistanceZ);
-            Vector3 spawnPosition = new Vector3(spawnXPoint, 0, spawnZPoint);
+            Vector3 spawnPosition = new Vector3(spawnXPoint, 1, spawnZPoint);
 
             //int customerCount = Random.Range(minCustomers, maxCustomers + 1);
             GameObject newCustomer = Instantiate(customerPrefab, spawnPosition, Quaternion.identity);
@@ -64,6 +65,10 @@ public class CustomerSpawner : MonoBehaviour
             newCustomer.GetComponent<Customer>().spawnLocation = spawnPosition;
             newCustomer.GetComponent<Customer>().currentTarget = spawnPosition;
             // newCustomer.GetComponent<Customer>();
+
+
+            GameObject newMiniMapMarker = Instantiate(miniMapMarker, new Vector3(0, 90, 0), transform.rotation);
+            newMiniMapMarker.GetComponent<MiniMapFollow>().player = newCustomer.transform;
         }
     }
     

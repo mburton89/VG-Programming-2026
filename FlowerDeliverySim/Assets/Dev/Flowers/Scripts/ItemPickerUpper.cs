@@ -8,21 +8,30 @@ public class ItemPickerUpper : MonoBehaviour
     public GameObject activeItem;
     public Transform positionToHoldItem;
 
+    public bool enablePickup;
+
+    bool canReceiveItem;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        canReceiveItem = true;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Return))
+        if (enablePickup && Input.GetKeyDown(KeyCode.Return))
         {
+            if (activeItem != null && potentialCustomer != null)
+            {
+                TryGiveItemToCutomer();
+            }
+
             TryToPickUpItem();
         }
 
-        if (Input.GetKeyDown(KeyCode.Q) && activeItem != null)
+        if (enablePickup && Input.GetKeyDown(KeyCode.Q) && activeItem != null)
         {
             DropItem();
         }
@@ -30,12 +39,15 @@ public class ItemPickerUpper : MonoBehaviour
 
     public void TryToPickUpItem()
     {
-        if (potentialItemToPickUp != null)
+        if (potentialItemToPickUp != null && activeItem == null)
         {
             activeItem = potentialItemToPickUp;
             potentialItemToPickUp = null;
             activeItem.transform.SetParent(positionToHoldItem);
             activeItem.transform.position = positionToHoldItem.position;
+
+            GameplayManager.Instance.itemPickupSound.pitch = Random.Range(0.9f, 1.1f);
+            GameplayManager.Instance.itemPickupSound.Play();
         }
         else
         {
@@ -54,15 +66,36 @@ public class ItemPickerUpper : MonoBehaviour
             activeItem.GetComponent<PickUpabbleItem>().delivered = true;
             
             //Adds the score of the item to the score manager
-            ScoreManager.Instance.UpdateScore(activeItem.GetComponent<PickUpabbleItem>().scoreValue);
+            //ScoreManager.Instance.UpdateScore(activeItem.GetComponent<PickUpabbleItem>().scoreValue);
         }
         else 
         {
             activeItem.transform.SetParent(null);
             activeItem.transform.position = new Vector3(activeItem.transform.position.x, 0, activeItem.transform.position.z);
+
+            GameplayManager.Instance.dropSound.Play();
         }
         activeItem = null;
     }
+
+    public void TryGiveItemToCutomer()
+    {
+        if (potentialCustomer != null && potentialCustomer.GetComponent<ItemPickerUpper>().canReceiveItem)
+        { 
+            potentialCustomer.GetComponent<ItemPickerUpper>().ReceiveItem(activeItem);
+            activeItem = null;
+            potentialCustomer = null;
+            GameplayManager.Instance.HandleFlowerDelivered();
+        }
+    }
+
+    public void ReceiveItem(GameObject itemToRecieve)
+    {
+        itemToRecieve.transform.parent = this.transform;
+        itemToRecieve.transform.position = positionToHoldItem.position;
+        canReceiveItem = false;
+    }
+
 
     private void OnTriggerEnter(Collider other)
     {
@@ -84,11 +117,6 @@ public class ItemPickerUpper : MonoBehaviour
             if (potentialItemToPickUp != null)
             { 
                 potentialItemToPickUp = null;
-            }
-
-            if (activeItem != null)
-            { 
-                activeItem = null;
             }
 
             Debug.LogWarning("No more item to pick up");

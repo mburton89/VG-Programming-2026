@@ -35,22 +35,34 @@ public class Customer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Vector3 target = new Vector3(
+            currentTarget.x,
+            transform.position.y,
+            currentTarget.z
+        );
 
-        if (transform.position == currentTarget && waiting==false)
+        if (Vector3.Distance(transform.position, target) < 0.05f && waiting == false)
         {
-            Debug.Log("Move to new point");
-
             StartCoroutine(MoveToNewPoint());
             waiting = true;
         }
         else
         {
-            transform.position = Vector3.MoveTowards(transform.position, currentTarget, 0.5f * Time.deltaTime * movementSpeed);
+            transform.position = Vector3.MoveTowards(
+                transform.position,
+                target,
+                0.5f * Time.deltaTime * movementSpeed
+            );
         }
-            ////angle = Random.Range(0, maxDistance);
-            //angle += movementSpeed * Time.deltaTime;
-            //transform.position = new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle) ) * maxDistance;
-            //MoveCustomer();
+
+        //Handle Falling off Cliff
+        if (transform.position.y < -15f)
+        {
+            GetComponent<Rigidbody>().linearVelocity = new Vector3(0, 5, 0);
+            GetComponent<Rigidbody>().angularVelocity = Vector3.zero;
+            transform.eulerAngles = Vector3.zero;
+            transform.position = spawnLocation;
+        }
     }
 
     IEnumerator MoveToNewPoint()
@@ -63,7 +75,14 @@ public class Customer : MonoBehaviour
         minDistanceZ = spawnLocation.z - 10;
         maxDistanceZ = spawnLocation.z + 10;
 
-        currentTarget = new Vector3(Random.Range(minDistanceX, maxDistanceX), 1.5f, Random.Range(minDistanceZ, maxDistanceZ));
+        //currentTarget = new Vector3(Random.Range(minDistanceX, maxDistanceX), 0.5f, Random.Range(minDistanceZ, maxDistanceZ));
+
+        currentTarget = new Vector3(
+            Random.Range(minDistanceX, maxDistanceX),
+            transform.position.y,
+            Random.Range(minDistanceZ, maxDistanceZ)
+);
+
         waiting = false;
         
     }
