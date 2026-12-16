@@ -33,7 +33,7 @@ public class Passenger : MonoBehaviour
         else
         {
             var currentDirection = Vector3.up;
-            currentDirection = targetPos - transform.position;
+            currentDirection = targetPos + transform.position;
             Move(currentDirection.normalized);
         }
 
