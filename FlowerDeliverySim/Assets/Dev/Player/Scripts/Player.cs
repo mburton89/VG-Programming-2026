@@ -1,7 +1,9 @@
 using System;
+using System.Collections;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
@@ -25,12 +27,24 @@ public class Player : MonoBehaviour
     public KeyCode rightKey;
     public KeyCode upKey;
     public KeyCode downKey;
+    public KeyCode sprintKey;
 
     public Rigidbody playerRigidBody;
 
     public ItemPickerUpper itemPickerUpper;
     //public Customer activeCustomer;
 
+    [SerializeField] private Slider slider;
+    private bool isSprinting = false;
+    private bool sprintCooldown = false;
+    private Coroutine sprintCoroutine;
+    private float originalmSpeed;
+    public float sprintAddition;
+
+    private void Start()
+    {
+        originalmSpeed = mSpeed;
+    }
     public void Update()
     {
         if (Input.GetKey(upKey))
@@ -65,6 +79,17 @@ public class Player : MonoBehaviour
 
         MoveAndSlide();
 
+        if (Input.GetKey(sprintKey))
+        {
+            if (!isSprinting)
+            {
+                SprintStart();
+            }
+        }
+        else if (isSprinting)
+        {
+            SprintCancelled();
+        }
     }
 
     public void MoveAndSlide()
@@ -169,13 +194,61 @@ public class Player : MonoBehaviour
         }
     }
 
-    public float GetRotation ()
+    public float GetRotation()
     {
         float radians = MathF.Atan2(-zDirection, xDirection);
         float degrees = radians * Mathf.Rad2Deg;
         return degrees;
     }
+    private void SprintCancelled()
+    {
+        isSprinting = false;
+    }
 
+    private void SprintStart()
+    {
+        if (slider.value <= slider.minValue || ((slider.value < slider.maxValue) && sprintCooldown == true))
+        {
+            return;
+        }
+        else
+        {
+            sprintCooldown = false;
+            isSprinting = true;
+
+            if (sprintCoroutine == null)
+            {
+                sprintCoroutine = StartCoroutine(SprintRoutine());
+            }
+        }
+    }
+
+    IEnumerator SprintRoutine()
+    {
+        while (true)
+        {
+            if (isSprinting)
+            {
+                mSpeed = originalmSpeed + sprintAddition;
+                slider.value -= 40f * Time.deltaTime;
+
+                if (slider.value <= slider.minValue)
+                {
+                    slider.value = slider.minValue;
+                    sprintCooldown = true;
+                    isSprinting = false;
+                }
+
+            }
+            else
+            {
+                mSpeed = originalmSpeed;
+                slider.value += 20f * Time.deltaTime;
+            }
+
+            yield return null;
+        }
+    }
     public void MakeDelivery()
     {
 
