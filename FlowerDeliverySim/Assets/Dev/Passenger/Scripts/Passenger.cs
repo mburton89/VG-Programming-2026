@@ -18,9 +18,7 @@ public class Passenger : MonoBehaviour
         player = FindFirstObjectByType<Player>();
         targetPos = player.transform.position;
     }
-
-    // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         Navigate();
     }
