@@ -246,6 +246,7 @@ MonoBehaviour:
   moveDistance: 5
   moveSpeed: 2
   moveDirection: {x: 1, y: 0, z: 0}
+  momentumMultiplier: 4
 --- !u!1 &1412911996
 GameObject:
   m_ObjectHideFlags: 0
@@ -641,6 +642,8 @@ MonoBehaviour:
   mSpeed: 10
   mAcceleration: 0.35
   airAccelerationFactor: 0.1
+  xVelocity: 0
+  zVelocity: 0
   GroundedDistance: 1.01
   jumpSpeed: 6
   velocity: {x: 0, y: 0, z: 0}

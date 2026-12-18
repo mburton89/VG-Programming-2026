@@ -12,8 +12,8 @@ public class Player : MonoBehaviour
     float leftOrRight;
     float upOrDown;
 
-    float xVelocity;
-    float zVelocity;
+    public float xVelocity;
+    public float zVelocity;
 
     float xDirection;
     float zDirection;
@@ -78,7 +78,9 @@ public class Player : MonoBehaviour
 
     private bool IsGrounded()
     {
-        return Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, GroundedDistance);
+        if (playerRigidBody.linearVelocity.y > 0)
+            return false;
+        else return Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, GroundedDistance);
     }
 
     private void Jump()
@@ -87,8 +89,17 @@ public class Player : MonoBehaviour
         playerRigidBody.linearVelocity = velocity;
     }
 
+    public void inheritVelocity(float xMomentum, float zMomentum)
+    {
+        print("Adding " + xMomentum + " to x velocity and " + zMomentum + " to z velocity");
+        velocity = new Vector3(playerRigidBody.linearVelocity.x + xMomentum, playerRigidBody.linearVelocity.y, playerRigidBody.linearVelocity.z + zMomentum);
+        playerRigidBody.linearVelocity = velocity;
+    }
+
     public void MoveAndSlide()
     {
+        xVelocity = playerRigidBody.linearVelocity.x;
+        zVelocity = playerRigidBody.linearVelocity.z;
         // get the direction the player is currently moving in
         if (xVelocity > 0)
         {
@@ -148,7 +159,7 @@ public class Player : MonoBehaviour
                 xVelocity += mAcceleration * accelerationFactor;
             }
             //  if we're going slow set speed to zero
-            if (math.abs(xVelocity) < mSpeed / 2)
+            if (math.abs(xVelocity) < mSpeed / 2 && IsGrounded())
             {
                 xVelocity = 0;
             }
@@ -177,7 +188,7 @@ public class Player : MonoBehaviour
                 zVelocity += mAcceleration * accelerationFactor;
             }
             //  if we're going slow set speed to zero
-            if (math.abs(zVelocity) < mSpeed / 2)
+            if (math.abs(zVelocity) < mSpeed / 2 && IsGrounded())
             {
                 zVelocity = 0;
             }

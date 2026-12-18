@@ -8,6 +8,8 @@ public class MovingPlatform : MonoBehaviour
     public float moveSpeed = 2f;
     public Vector3 moveDirection = Vector3.right;
 
+    public float momentumMultiplier = 10f;
+
     private Vector3 startPosition;
 
     private Vector3 previousPosition;
@@ -50,9 +52,9 @@ public class MovingPlatform : MonoBehaviour
         {
             Vector3 velocity = GetVelocity();
             print(velocity);
-            Vector3 playerVelocity = other.attachedRigidbody.linearVelocity;
-            other.attachedRigidbody.linearVelocity = velocity;
             other.gameObject.transform.parent = null;
+            Player player = other.gameObject.GetComponent<Player>();
+            player.inheritVelocity(velocity.x*momentumMultiplier, velocity.z*momentumMultiplier);
         }
     }
     //gets velocity
