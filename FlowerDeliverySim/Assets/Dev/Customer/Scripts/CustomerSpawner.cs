@@ -2,6 +2,7 @@ using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 
 //find spawnpoints, use +- to keep spawn dynamic
@@ -17,8 +18,9 @@ public class CustomerSpawner : MonoBehaviour
 
     public List<GameObject> customerSpawnPoints;
 
-    //public int minCustomers;
-    //public int maxCustomers;
+    public int minCustomers;
+    public int maxCustomers;
+    private int currentCustomers = 10;
 
     // use a for loop to spawn in customers for that level/day
 
@@ -31,7 +33,7 @@ public class CustomerSpawner : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        SpawnCustomer();
+        SpawnCustomers();
     }
 
     // Update is called once per frame
@@ -40,12 +42,20 @@ public class CustomerSpawner : MonoBehaviour
         
     }
 
-    void SpawnCustomer()
+    void SpawnCustomers()
     {
-        StartCoroutine(DelayCustomerSpawn());
+        if ( currentCustomers < maxCustomers )
+        {
+            StartCoroutine(DelayCustomersSpawn());
+        }
+
+               
+
+        
+  
     }
 
-    IEnumerator DelayCustomerSpawn()
+    IEnumerator DelayCustomersSpawn()
     {
         foreach (GameObject spawnPoints in customerSpawnPoints)
         {
@@ -66,16 +76,45 @@ public class CustomerSpawner : MonoBehaviour
             newCustomer.GetComponent<Customer>().currentTarget = spawnPosition;
             // newCustomer.GetComponent<Customer>();
 
+            
 
             GameObject newMiniMapMarker = Instantiate(miniMapMarker, new Vector3(0, 90, 0), transform.rotation);
             newMiniMapMarker.GetComponent<MiniMapFollow>().player = newCustomer.transform;
         }
     }
-    
-    
-    private void OnDestroy()
+
+    public void RespawnNewCustomer(GameObject oldCustomer)
     {
-        SpawnCustomer();
+        StartCoroutine(FlowersDeliveredToCustomer(oldCustomer));
+    }
+
+    IEnumerator FlowersDeliveredToCustomer(GameObject oldCustomer)
+    {
+        // blip customer whem given flowers, but it needs to wait for so many seconds before the blip
+        // how to blip customers when given flower?
+        yield return new WaitForSeconds(5);
+
+        print("Destroy Customer");
+
+        //customers go boom
+        Destroy(oldCustomer);
+        currentCustomers--;
+        //TODO makeSpawnPosition choose a reandom customerSpawnPoint
+
+        int index = Random.Range(0, customerSpawnPoints.Count);
+        Vector3 spawnPosition = customerSpawnPoints[index].transform.position;
+
+        //Spawn Just one customer
+        GameObject newCustomer = Instantiate(customerPrefab, spawnPosition, Quaternion.identity);
+        newCustomer.GetComponent<Customer>().spawnLocation = spawnPosition;
+        newCustomer.GetComponent<Customer>().currentTarget = spawnPosition;
+        currentCustomers++;
+
+        GameObject newMiniMapMarker = Instantiate(miniMapMarker, new Vector3(0, 90, 0), transform.rotation);
+        newMiniMapMarker.GetComponent<MiniMapFollow>().player = newCustomer.transform;
+        
+        // newCustomer.GetComponent<Customer>();
+
     }
 
     public float GetXAxis(List<GameObject> customerSpawnPoints)

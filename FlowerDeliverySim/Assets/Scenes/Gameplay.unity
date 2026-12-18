@@ -151543,7 +151543,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &655369864
 Transform:
   m_ObjectHideFlags: 0
@@ -247552,6 +247552,8 @@ MonoBehaviour:
   - {fileID: 1287297246}
   - {fileID: 176431541}
   - {fileID: 1392210133}
+  minCustomers: 10
+  maxCustomers: 20
   miniMapMarker: {fileID: 2645005335815230739, guid: 7571c813a08f9294c923f4bbc6d5ef06, type: 3}
 --- !u!4 &1579488716
 Transform:

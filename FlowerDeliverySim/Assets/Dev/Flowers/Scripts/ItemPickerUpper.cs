@@ -84,6 +84,7 @@ public class ItemPickerUpper : MonoBehaviour
         { 
             potentialCustomer.GetComponent<ItemPickerUpper>().ReceiveItem(activeItem);
             activeItem = null;
+            FindObjectOfType<CustomerSpawner>().RespawnNewCustomer(potentialCustomer.transform.parent.gameObject);
             potentialCustomer = null;
             GameplayManager.Instance.HandleFlowerDelivered();
         }
