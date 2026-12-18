@@ -90,6 +90,8 @@ public class Player : MonoBehaviour
         {
             SprintCancelled();
         }
+
+        borderCheck();
     }
 
     public void MoveAndSlide()
@@ -249,6 +251,25 @@ public class Player : MonoBehaviour
             yield return null;
         }
     }
+
+    private void borderCheck()
+    {
+        Vector3 slidePos;
+        Vector3 currentPos = playerRigidBody.position;
+
+        float borderX = Mathf.Clamp(currentPos.x, -49.5f, 49.5f);
+        float borderY = Mathf.Clamp(currentPos.y, 0.45f, 1000f);
+        float borderZ = Mathf.Clamp(currentPos.z, -49.5f, 49.5f);
+
+        Vector3 targetPos = new Vector3(borderX, borderY, borderZ);
+
+        if (currentPos != targetPos)
+        {
+            slidePos = Vector3.MoveTowards(currentPos, targetPos, 20f * Time.fixedDeltaTime);
+            playerRigidBody.MovePosition(slidePos);
+        }
+    }
+
     public void MakeDelivery()
     {
 
