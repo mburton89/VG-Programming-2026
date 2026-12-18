@@ -9,8 +9,11 @@ public class GameplayManager : MonoBehaviour
 
     public TextMeshProUGUI flowersRemainingText;
     public TextMeshProUGUI timeText;
+    public TextMeshProUGUI pointAmount;
 
+    int points;
     int flowersDelivered;
+
 
     CustomerSpawner customerSpawner;
 
@@ -56,6 +59,9 @@ public class GameplayManager : MonoBehaviour
     public void HandleFlowerDelivered()
     {
         flowersDelivered++;
+        points += 10;
+
+        UpdatePointsText();
 
         flowersRemainingText.text = flowersDelivered + "/" + customerSpawner.customerSpawnPoints.Count.ToString();
 
@@ -93,6 +99,11 @@ public class GameplayManager : MonoBehaviour
         {
             GameOver();
         }
+    }
+
+    void UpdatePointsText()
+    {
+        pointAmount.text = points.ToString();
     }
 
     void UpdateTimeText()
