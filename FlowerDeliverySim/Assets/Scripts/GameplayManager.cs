@@ -8,15 +8,16 @@ public class GameplayManager : MonoBehaviour
     public static GameplayManager Instance;
 
     public TextMeshProUGUI flowersRemainingText;
+    public TextMeshProUGUI flowersDeliveredLabel;
+    public TextMeshProUGUI pointsLabel;
     public TextMeshProUGUI timeText;
     public TextMeshProUGUI pointAmount;
+    public TextMeshProUGUI finalPointsText;
 
     int points;
     int flowersDelivered;
 
-
     CustomerSpawner customerSpawner;
-
     public GameObject gameOverContainer;
 
     public float gameDuration = 60f;
@@ -27,7 +28,6 @@ public class GameplayManager : MonoBehaviour
     public AudioSource itemPickupSound;
     public AudioSource itemDeliveredSound;
     public AudioSource dropSound;
-
     public TextMeshProUGUI gameOverText;
 
     private void Awake()
@@ -121,9 +121,17 @@ public class GameplayManager : MonoBehaviour
         // Pause the game
         Time.timeScale = 0f;
 
+        //Display the final score
+        finalPointsText.text = "Final Score: " + points.ToString();
+
+        //Turn off the other Canvas Objects
+        flowersRemainingText.gameObject.SetActive(false);
+        pointAmount.gameObject.SetActive(false);
+        timeText.gameObject.SetActive(false);
+        flowersDeliveredLabel.gameObject.SetActive(false);
+        pointsLabel.gameObject.SetActive(false);
+
         // Show game over container
         gameOverContainer.SetActive(true);
     }
-
-
 }
