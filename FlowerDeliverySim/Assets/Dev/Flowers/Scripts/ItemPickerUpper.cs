@@ -91,7 +91,7 @@ public class ItemPickerUpper : MonoBehaviour
 
     public void ReceiveItem(GameObject itemToRecieve)
     {
-        itemToRecieve.transform.parent = this.transform;
+        itemToRecieve.transform.parent = this.transform.GetComponentInParent<Customer>().miniMapMarker;
         itemToRecieve.transform.position = positionToHoldItem.position;
         canReceiveItem = false;
     }

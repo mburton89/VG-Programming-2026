@@ -15,7 +15,9 @@ public class Customer : MonoBehaviour
 
     [HideInInspector]
     public Vector3 spawnLocation;
-    
+    [HideInInspector]
+    public Transform miniMapMarker;
+
 
     //float timeCounter = 0;
     public bool waiting = false;

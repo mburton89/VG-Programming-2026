@@ -69,7 +69,10 @@ public class CustomerSpawner : MonoBehaviour
 
             GameObject newMiniMapMarker = Instantiate(miniMapMarker, new Vector3(0, 90, 0), transform.rotation);
             newMiniMapMarker.GetComponent<MiniMapFollow>().player = newCustomer.transform;
+
+            newCustomer.GetComponent<Customer>().miniMapMarker = newMiniMapMarker.transform;
         }
+
     }
     
     
